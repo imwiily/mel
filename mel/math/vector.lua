@@ -14,11 +14,11 @@ Vector.__index = Vector
 end
 
 function Vector:length()
-    return math.sqrt(self.x ^ 2 + self.y ^ 2)
+    return math.sqrt(self:lengthSquared())
 end
 
 function Vector:clone()
-    return self.new(self.x, self.y)
+    return Vector.new(self.x, self.y)
 end
 
 function Vector:unpack()
@@ -30,7 +30,7 @@ function Vector:distance(other)
 end
 
 function Vector:lengthSquared()
-    return self:length() ^ 2
+    return (self.x^2) + (self.y^2)
 end
 
 return Vector
