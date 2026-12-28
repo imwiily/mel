@@ -13,8 +13,24 @@ Vector.__index = Vector
     return vector
 end
 
-function Vector.length(self)
-    return math.sqrt((self.x ^ 2) + (self.y ^ 2))
+function Vector:length()
+    return math.sqrt(self.x ^ 2 + self.y ^ 2)
+end
+
+function Vector:clone()
+    return self.new(self.x, self.y)
+end
+
+function Vector:unpack()
+    return self.x, self.y
+end
+
+function Vector:distance(other)
+    return math.sqrt((other.x - self.x) ^2 + (other.y - self.y)^2)
+end
+
+function Vector:lengthSquared()
+    return self:length() ^ 2
 end
 
 return Vector
