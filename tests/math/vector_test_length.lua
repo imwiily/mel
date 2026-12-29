@@ -22,7 +22,6 @@ local function function_test(name ,x, y, expected)
     local result_is_correct = vector_length == expected
     assert(result_is_correct, "Error in " .. name .. " test. " .. 
     "Expected: " .. tostring(expected) .. " , returning " .. tostring(vector_length))
-    print("test: " .. name .. " passed")
 end
 
 function LengthTest.test()

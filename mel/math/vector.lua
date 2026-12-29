@@ -69,30 +69,39 @@ function Vector.__mul(vector, scalar)
     local y = vector.y * scalar
     return Vector.new(x,y)
 end
-
-function Vector.__div(vector, scalar)
-    local reverse = false;
-    if type(vector) == "number" then
-        vector, scalar = scalar, vector
+local function get_arguments(first_argument, second_argument)
+    local vector, number, reverse
+    -- argument verification
+    if type(second_argument) == "string" then error("You can't divide a vector using a string", 2) end
+    if type(second_argument) == "boolean" then error("You can't divide a vector using a boolean", 2) end
+    if type(second_argument) == "table" then error("You can't divide a vector using a table or another vector") end
+    if type(first_argument) == "number" and type(second_argument) == "table" then
+        vector = second_argument
+        number = first_argument
         reverse = true
+    else
+        vector = first_argument
+        number = second_argument
+        reverse = false
     end
     if not isVector(vector) then
-        error("The argument sent is not a vector", 2)
+        error("The first argument sent is not a vector", 2)
     end
-    if type(scalar) ~= "number" then
-        error("the argument sent is not a number", 2)
-    end
-    local x, y
+    return vector, number, reverse
+end
+function Vector.__div(vector, scalar)
+    local vector, scalar, reverse = get_arguments(vector, scalar)
+    local x,y
     if reverse then
         if vector.x ~= 0 then
              x = scalar / vector.x
         else
-            error("Can't divide a number by 0", 2)
+            error("Can't divide a scalar by vector zero", 2)
         end
         if vector.y ~= 0 then
              y = scalar / vector.y
         else
-            error("Can't divide a number by 0", 2)
+            error("Can't divide a scalar by vector zero", 2)
         end
     else
         if scalar == 0 then
