@@ -30,12 +30,18 @@ local function test_division()
     local vector_zero = Vector.new(0, 20)
 
     local left, right, zero = Vector.new(5, 10),  Vector.new(0.2, 0.1), Vector.new(0, 2) -- vector / 2
-    local left_div, right_div, zero_div = vector/2, 2/vector, vector_zero/10
+    local left_div = vector / 2
+    local right_div = 2 / vector
+    local zero_div = vector_zero/10
 
-    local left_correct, right_correct, zero_correct = left_div == left, right_div == right, zero_div == zero
-    assert(left_correct, "Error in division system! " .. "Expected: " .. left .. " returning: " .. left_div)
-    assert(right_correct, "Error in division system! " .. "Expected: " .. right .. " returning: " .. right_div)
-    assert(zero_correct, "Error in division system! " .. "Expected: " .. zero .. " returning: " .. zero_div)
+    local left_correct = left_div.x == left.x and left_div.y == left.y
+    local right_correct = right_div.x == right.x and right_div.y == right.y
+    local zero_correct = zero_div.x == zero.x and zero_div.y == zero.y
+
+
+    assert(left_correct, "Error in division system! " .. "Expected: " .. tostring(left.unpack) .. " returning: " .. tostring(left_div))
+    assert(right_correct, "Error in division system! " .. "Expected: " .. tostring(right.unpack) .. " returning: " .. tostring(right_div))
+    assert(zero_correct, "Error in division system! " .. "Expected: " .. tostring(zero.unpack) .. " returning: " .. tostring(zero_div))
 end
 
 function VectorDivisionTest.test()
