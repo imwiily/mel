@@ -7,9 +7,9 @@ local vector_x_zero = Vector.new(0, 20)
 local vector_y_zero = Vector.new(10, 0)
 
 local test = {
-    { name = "Trying to use string as second argument", left = vector, right = "text", message = "You can't divide a vector using a string" },
-    { name = "Trying to use boolean as second argument", left = vector, right = true, message = "You can't divide a vector using a boolean" },
-    { name = "Trying to use table or another vector as second argument", left = vector, right = randomTable, message = "You can't divide a vector using a table or another vector" },
+    { name = "Trying to use string as second argument", left = vector, right = "text", message = "Invalid argument, must use a number! You can't divide a vector using a" },
+    { name = "Trying to use boolean as second argument", left = vector, right = true, message = "Invalid argument, must use a number! You can't divide a vector using a" },
+    { name = "Trying to use table or another vector as second argument", left = vector, right = randomTable, message = "Invalid argument, must use a number! You can't divide a vector using a" },
     { name = "Trying to divide a vector by 0", left = vector, right = 0, message = "Can't divide a number by 0" },
     { name = "Trying to divide a zero vector.x by scalar ~= 0", left = 10, right = vector_x_zero, message = "Can't divide a scalar by vector zero" },
     { name = "Trying to divide a zero vector.y by scalar ~= 0", left = 10, right = vector_y_zero, message = "Can't divide a scalar by vector zero" },
@@ -40,9 +40,9 @@ local function test_division()
     local zero_correct = zero_div.x == zero.x and zero_div.y == zero.y
 
 
-    assert(left_correct, "Error in division system! " .. "Expected: " .. tostring(left.unpack) .. " returning: " .. tostring(left_div))
-    assert(right_correct, "Error in division system! " .. "Expected: " .. tostring(right.unpack) .. " returning: " .. tostring(right_div))
-    assert(zero_correct, "Error in division system! " .. "Expected: " .. tostring(zero.unpack) .. " returning: " .. tostring(zero_div))
+    assert(left_correct, "Error in division system! " .. "Expected: " .. tostring(left.unpack()) .. " returning: " .. tostring(left_div))
+    assert(right_correct, "Error in division system! " .. "Expected: " .. tostring(right.unpack()) .. " returning: " .. tostring(right_div))
+    assert(zero_correct, "Error in division system! " .. "Expected: " .. tostring(zero.unpack()) .. " returning: " .. tostring(zero_div))
 end
 
 function VectorDivisionTest.test()

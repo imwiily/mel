@@ -72,8 +72,6 @@ end
 local function get_arguments(first_argument, second_argument)
     local vector, number, reverse
     -- argument verification
-    if type(second_argument) == "string" then error("You can't divide a vector using a string", 2) end
-    if type(second_argument) == "boolean" then error("You can't divide a vector using a boolean", 2) end
     if type(first_argument) == "number" and type(second_argument) == "table" then
         vector = second_argument
         number = first_argument
@@ -83,12 +81,9 @@ local function get_arguments(first_argument, second_argument)
         number = second_argument
         reverse = false
     end
-    if type(number) == "table" then error("You can't divide a vector using a table or another vector") end
+    if type(number) ~= "number" then error("Invalid argument, must use a number! You can't divide a vector using a " .. type(number)) end
     if not isVector(vector) then
         error("The first argument sent is not a vector", 2)
-    end
-    if number == nil then
-        error("Can't divide a vector by nil value", 2)
     end
     return vector, number, reverse
 end
