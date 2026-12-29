@@ -89,6 +89,7 @@ function VectorTest.test()
     runner.run("Tests of the mathematics of the vector multiply system", test_mul)
     print("Tests of the mathematics of the vector division system")
     test_division()
+    runner.status()
 end
 
 return VectorTest
