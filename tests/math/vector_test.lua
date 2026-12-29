@@ -61,10 +61,10 @@ local function test_sub()
 end
 
 local function test_mul()
-    local vector = Vector.new(1, 3)
+    local vector = Vector.new(4, 3)
     local number = 3
 
-    local expected_vector_x = 3
+    local expected_vector_x = 12
     local expected_vector_y = 9
 
     local vector_mul = vector * number
@@ -76,7 +76,7 @@ local function test_mul()
     " Returned x = " .. tostring(vector_mul.x) .. ", y = " .. tostring(vector_mul.y))
     -- inverse
     local x_and_y_multiply_correct_inverse = vector_mul_inverse.x == expected_vector_x and vector_mul_inverse.y == expected_vector_y
-    assert(x_and_y_multiply_correct_inverse, "Vector multiply function is not working correctly!" .. 
+    assert(x_and_y_multiply_correct_inverse, "Vector multiply inverted function is not working correctly!" .. 
     " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y .. 
     " Returned x = " .. tostring(vector_mul_inverse.x) .. ", y = " .. tostring(vector_mul_inverse.y))
 end
@@ -87,6 +87,7 @@ function VectorTest.test()
     test_add()
     test_sub()
     test_mul()
+    print("Vector tests passed")
 end
 
 return VectorTest
