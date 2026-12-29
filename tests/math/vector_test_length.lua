@@ -1,4 +1,4 @@
-local LenghtTest = {}
+local LengthTest = {}
 
 local Vector = require("mel.math.vector")
 
@@ -9,8 +9,8 @@ local data_test = {
     { name = "y_zero_length_case", x = 0, y = 5, expected = 5 },
     { name = "x_negative_length_case", x = -6, y = 8, expected = 10 },
     { name = "y_negative_length_case", x = 6, y = -8, expected = 10 },
-    { name = "y_negative_zero_lenght_case", x = 0, y = -5, expected = 5 },
-    { name = "x_negative_zero_lenght_case", x = -5, y = 0, expected = 5 } 
+    { name = "y_negative_zero_length_case", x = 0, y = -5, expected = 5 },
+    { name = "x_negative_zero_length_case", x = -5, y = 0, expected = 5 } 
 }
 
 local function function_test(name ,x, y, expected)
@@ -25,10 +25,10 @@ local function function_test(name ,x, y, expected)
     print("test: " .. name .. " passed")
 end
 
-function LenghtTest.test()
+function LengthTest.test()
     for _, case in ipairs(data_test) do
         function_test(case.name, case.x, case.y, case.expected)
     end
 end
 
-return LenghtTest
+return LengthTest

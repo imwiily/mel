@@ -14,8 +14,8 @@ local function test_inverted_argument_in_new()
 end
 
 local function test_length()
-    local Lenght = require("tests.math.vector_test_length")
-    Lenght.test()
+    local Length = require("tests.math.vector_test_length")
+    Length.test()
 end
 
 local function test_add()
