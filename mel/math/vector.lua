@@ -33,6 +33,10 @@ function Vector:lengthSquared()
     return (self.x^2) + (self.y^2)
 end
 
+function Vector:isVector()
+    return getmetatable(self) == Vector
+end
+
 function Vector.__add(v1, v2)
     local x = v1.x + v2.x
     local y = v1.y + v2.y
@@ -51,10 +55,31 @@ function Vector.__unm(v1)
     return Vector.new(x,y)
 end
 
-function Vector.__mul(vector, number)
-    if type(vector) == "number" then vector, number = number, vector end
-    local x = vector.x * number
-    local y = vector.y * number
+function Vector.__mul(vector, scalar)
+    if type(vector) == "number" then vector, scalar = scalar, vector end
+    if vector:isVector() ~= true then
+        error("The argument sent is not a vector", 2)
+    end
+    if type(scalar) ~= "number" then
+        error("the argument sent is not a number", 2)
+    end
+
+    local x = vector.x * scalar
+    local y = vector.y * scalar
+    return Vector.new(x,y)
+end
+
+function Vector.__div(vector, scalar)
+    if type(vector) == "number" then vector, scalar = scalar, vector end
+    if vector:isVector() ~= true then
+        error("The argument sent is not a vector", 2)
+    end
+    if type(scalar) ~= "number" then
+        error("the argument sent is not a number", 2)
+    end
+
+    local x = vector.x / scalar
+    local y = vector.y / scalar
     return Vector.new(x,y)
 end
 
