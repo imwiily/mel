@@ -3,8 +3,7 @@ local Vector = require("mel.math.vector")
 local VectorTest = {}
 
 local function test_inverted_argument_in_new()
-    local x = 10
-    local y = 20
+    local x, y = 10, 20
     local v = Vector.new(x,y)
     local v_is_vector = getmetatable(v) == Vector
     assert(v_is_vector, "The vector created is not a MEL Vector")
@@ -14,8 +13,18 @@ local function test_inverted_argument_in_new()
     assert(vy_is_y, "y value expected: ".. tostring(y) .. " | y received: " .. tostring(v.y))
 end
 
+local function test_length()
+    local x, y = 6, 8
+    -- The result of lenght 10
+    local vector = Vector.new(x, y)
+    local result_is_correct = vector:length() == 10
+    assert(result_is_correct, "the length function is return a incorret value.")
+
+end
+
 function VectorTest.test()
     test_inverted_argument_in_new()
+    test_length()
 end
 
 return VectorTest
