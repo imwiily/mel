@@ -14,8 +14,7 @@ Vector.__index = Vector
 end
 
 function Vector:length()
-    local x, y = self.x, self.y
-    return math.sqrt(x * x + y * y)
+    return math.sqrt(self:lengthSquared())
 end
 
 function Vector:clone()

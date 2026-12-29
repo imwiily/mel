@@ -15,8 +15,8 @@ end
 
 local function test_length()
     local x, y = 6, 8
-    -- do the math
-    local length = math.sqrt(x * x + y * y)
+    -- expected value
+    local length = 10
     local vector = Vector.new(x, y)
     -- do vector length
     local vector_length = vector:length()
