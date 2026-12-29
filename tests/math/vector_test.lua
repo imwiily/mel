@@ -53,11 +53,11 @@ local function test_sub()
 end
 
 local function test_mul()
-    local vector = Vector.new(4, 3)
+    local vector = Vector.new(4, 5)
     local number = 3
 
     local expected_vector_x = 12
-    local expected_vector_y = 9
+    local expected_vector_y = 15
 
     local vector_mul = vector * number
     local vector_mul_inverse = number * vector
