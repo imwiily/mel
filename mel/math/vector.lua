@@ -87,6 +87,9 @@ local function get_arguments(first_argument, second_argument)
     if not isVector(vector) then
         error("The first argument sent is not a vector", 2)
     end
+    if number == nil then
+        error("Can't divide a vector by nil value", 2)
+    end
     return vector, number, reverse
 end
 function Vector.__div(vector, scalar)
