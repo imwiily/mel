@@ -52,7 +52,6 @@ function VectorDivisionTest.test()
             test_div_by_zero(case.name, case.left, case.right, tostring(case.message))
         end, true)
     end
-    test_division()
+    runner.run("Testing vector division system with number.", test_division, true)
 end
-
 return VectorDivisionTest

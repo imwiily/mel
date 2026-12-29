@@ -7,8 +7,8 @@ local Runner = {}
 local passed = 0
 local succeeds = 0
 local fails = 0
-local prefix = " "
 function Runner.run(name, test_function, subrun)
+    local prefix = " "
     if subrun == true then prefix = "    L" else prefix = " " end
     local ok, message = pcall(test_function)
     if ok then 
