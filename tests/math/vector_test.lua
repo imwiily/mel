@@ -14,16 +14,8 @@ local function test_inverted_argument_in_new()
 end
 
 local function test_length()
-    local x, y = 6, 8
-    -- expected value
-    local length = 10
-    local vector = Vector.new(x, y)
-    -- do vector length
-    local vector_length = vector:length()
-    -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "the length function is return a incorret value. Expected: " .. tostring(length) .. " , returning " .. tostring(vector_length))
-
+    local Lenght = require("tests.math.vector_test_length")
+    Lenght.test()
 end
 
 local function test_add()
