@@ -23,7 +23,7 @@ function Vector:length()
     return math.sqrt(self:lengthSquared())
 end
 
----@return Vector 
+---@return Vector
 function Vector:clone()
     return Vector.new(self.x, self.y)
 end
@@ -42,7 +42,7 @@ end
 ---@return number
 function Vector:lengthSquared()
     local x, y = self.x, self.y
-    return x * x + y * y
+    return (x * x) + (y * y)
 end
 
 local function isVector(v1)

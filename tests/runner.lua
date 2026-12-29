@@ -11,12 +11,12 @@ function Runner.run(name, test_function, subrun)
     local prefix = " "
     if subrun == true then prefix = "    L" else prefix = " " end
     local ok, message = pcall(test_function)
-    if ok then 
+    if ok then
         print(VERDE .. prefix .."[PASS] " .. name .. RESET)
         succeeds = succeeds + 1
-    else 
-        print(VERMELHO .. prefix .. "[FAIL]" .. name .. RESET) 
-        print(VERMELHO .. prefix .. "Error message:" .. message .. RESET)
+    else
+        print(VERMELHO .. prefix .. "[FAIL] " .. name .. RESET)
+        print(VERMELHO .. prefix .. " Error message:" .. message .. RESET)
         fails = fails + 1
     end
     passed = passed + 1

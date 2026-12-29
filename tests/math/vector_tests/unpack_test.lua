@@ -1,7 +1,7 @@
 local VectorUnpackTest = {}
 local Vector = require("mel.math.vector")
 
-local UnpackTest = {
+local tests = {
     { name = "Correct unpacking tests", x = 3, y = 4 },
     { name = "Unpacking tests returning the two zeros", x = 0, y = 0 },
     { name = "Unpacking tests preserving negative signal and zero.", x = -6, y = 0 },
@@ -26,7 +26,7 @@ end
 
 local runner = require("tests.runner")
 function VectorUnpackTest.test()
-    for _, case in ipairs(UnpackTest) do
+    for _, case in ipairs(tests) do
         runner.run(case.name, function ()
             test_unpack(case.x, case.y)
         end, true)

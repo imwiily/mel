@@ -2,7 +2,7 @@ local VectorCreationTests = {}
 local Vector = require("mel.math.vector")
 
 
-local CreationTests = {
+local tests = {
     { name = "Vector value inversion verification tests", create = function () return Vector.new(10, 20) end , expected_x = 10, expected_y = 20},
     { name = "Vector creation verification tests without arguments", create = function () return Vector.new() end, expected_x = 0, expected_y = 0},
     { name = "Vector creation verification tests with a single argument", create = function () return Vector.new(10) end, expected_x = 10, expected_y = 0},
@@ -32,8 +32,8 @@ local function distint_vector()
 end
 
 local runner = require("tests.runner")
-function VectorCreationTests.test() 
-    for _, case in ipairs(CreationTests) do
+function VectorCreationTests.test()
+    for _, case in ipairs(tests) do
         runner.run(
             case.name,
             function ()

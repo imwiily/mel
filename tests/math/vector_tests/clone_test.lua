@@ -1,7 +1,7 @@
 local VectorCloneTest = {}
 local Vector = require("mel.math.vector")
 
-local CloneTests = {
+local tests = {
     { name = "Clone check tests in the correct order of vector values", v = Vector.new(3,4) },
     { name = "Clone verification tests for unargumented created vectors", v = Vector.new() },
     { name = "Clone check tests for vectors with floating points and negative numbers", v = Vector.new(-1.5, 2.25) }
@@ -39,7 +39,7 @@ end
 
 local runner = require("tests.runner")
 function VectorCloneTest.test()
-    for _, case in ipairs(CloneTests) do
+    for _, case in ipairs(tests) do
         runner.run(case.name, function ()
             test_clone_same_order(case.v)
         end, true)

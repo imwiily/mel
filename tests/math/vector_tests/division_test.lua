@@ -6,7 +6,7 @@ local vector = Vector.new(10,20)
 local vector_x_zero = Vector.new(0, 20)
 local vector_y_zero = Vector.new(10, 0)
 
-local test = {
+local tests = {
     { name = "Testing using string as second argument", left = vector, right = "text", message = "Invalid argument" },
     { name = "Testing using boolean as second argument", left = vector, right = true, message = "Invalid argument" },
     { name = "Testing using table or another vector as second argument", left = vector, right = randomTable, message = "Invalid argument" },
@@ -46,7 +46,7 @@ end
 
 local runner = require("tests.runner")
 function VectorDivisionTest.test()
-    for _, case in ipairs(test) do
+    for _, case in ipairs(tests) do
         runner.run(case.name, function ()
             test_div_by_zero(case.name, case.left, case.right, tostring(case.message))
         end, true)

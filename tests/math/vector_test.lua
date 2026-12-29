@@ -8,7 +8,7 @@ local function test_length()
 end
 
 local function test_creation()
-    local creation = require("tests.math.vector_tests.vector_creation_tests")
+    local creation = require("tests.math.vector_tests.creation_tests")
     creation.test()
 end
 
@@ -20,8 +20,18 @@ local function test_unpack()
     local unpack = require("tests.math.vector_tests.unpack_test")
     unpack.test()
 end
+
+local function test_length_squared()
+    local lenght_squared = require("tests.math.vector_tests.lenght_squared_test")
+    lenght_squared.test()
+end
+
+local function test_distance()
+    local distance = require("tests.math.vector_tests.distance_tests")
+    distance.test()
+end
 local function test_add()
-    -- vector 1 
+    -- vector 1
     local v1x, v1y = 1, 2
     local v1 = Vector.new(v1x, v1y)
     -- vector 2
@@ -38,7 +48,7 @@ local function test_add()
 end
 
 local function test_sub()
-    -- vector 1 
+    -- vector 1
     local v1x, v1y = 5, 6
     local v1 = Vector.new(v1x, v1y)
     -- vector 2
@@ -65,13 +75,13 @@ local function test_mul()
     local vector_mul_inverse = number * vector
     -- normal
     local x_and_y_multiply_correct = vector_mul.x == expected_vector_x and vector_mul.y == expected_vector_y
-    assert(x_and_y_multiply_correct, "Vector multiply function is not working correctly!" .. 
-    " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y .. 
+    assert(x_and_y_multiply_correct, "Vector multiply function is not working correctly!" ..
+    " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y ..
     " Returned x = " .. tostring(vector_mul.x) .. ", y = " .. tostring(vector_mul.y))
     -- inverse
     local x_and_y_multiply_correct_inverse = vector_mul_inverse.x == expected_vector_x and vector_mul_inverse.y == expected_vector_y
-    assert(x_and_y_multiply_correct_inverse, "Vector multiply inverted function is not working correctly!" .. 
-    " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y .. 
+    assert(x_and_y_multiply_correct_inverse, "Vector multiply inverted function is not working correctly!" ..
+    " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y ..
     " Returned x = " .. tostring(vector_mul_inverse.x) .. ", y = " .. tostring(vector_mul_inverse.y))
 end
 
@@ -83,15 +93,19 @@ end
 local runner = require("tests.runner")
 
 function VectorTest.test()
-    -- runner.run("Invalid argument test in vector creation", test_inverted_argument_in_new)
     print("Vector creation system tests")
     test_creation()
+    print("Tests of the mathematics behind vector length squared")
+    test_length_squared()
     print("Tests of the mathematics behind vector length")
     test_length()
     print("Tests on the vector cloning function")
     test_clone()
     print("Tests on the vector unpacking system")
     test_unpack()
+    print("Tests on the mathematics behind vector distance")
+    test_distance()
+
     runner.run("Tests of the mathematics of the vector addition system", test_add)
     runner.run("Tests of the mathematics of the vector subtraction system", test_sub)
     runner.run("Tests of the mathematics of the vector multiply system", test_mul)
