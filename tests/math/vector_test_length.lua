@@ -5,8 +5,8 @@ local Vector = require("mel.math.vector")
 local data_test = {
     { name = "common_length_case", x = 6, y = 8, expected = 10 },
     { name = "zero_length_case", x = 0, y = 0, expected = 0 },
-    { name = "x_zero_length_case", x = 5, y = 0, expected = 5 },
-    { name = "y_zero_length_case", x = 0, y = 5, expected = 5 },
+    { name = "y_zero_length_case", x = 5, y = 0, expected = 5 },
+    { name = "x_zero_length_case", x = 0, y = 5, expected = 5 },
     { name = "x_negative_length_case", x = -6, y = 8, expected = 10 },
     { name = "y_negative_length_case", x = 6, y = -8, expected = 10 },
     { name = "y_negative_zero_length_case", x = 0, y = -5, expected = 5 },

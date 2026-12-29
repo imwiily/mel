@@ -73,12 +73,22 @@ local function test_mul()
     " Returned x = " .. tostring(vector_mul_inverse.x) .. ", y = " .. tostring(vector_mul_inverse.y))
 end
 
+local function test_vector_by_zero(vector, number) return vector / number end
+local function test_div_by_zero()
+    local vector = Vector.new(10, 20)
+    local ok, message = pcall(test_vector_by_zero, vector, 0)
+    assert(not ok, "Error in division by zero! "
+    .. "Expected error: Can't divide a number by 0. returning no error.")
+    assert(string.find(message, "Can't divide a number by 0", 1, true), "unexpected error: " .. message)
+end
+
 function VectorTest.test()
     test_inverted_argument_in_new()
     test_length()
     test_add()
     test_sub()
     test_mul()
+    test_div_by_zero()
     print("Vector tests passed")
 end
 
