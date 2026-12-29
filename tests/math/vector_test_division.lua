@@ -25,10 +25,24 @@ local function test_div_by_zero(name, left, right, error)
     print("Test passed: " .. name)
 end
 
+local function test_division()
+    local vector = Vector.new(10, 20)
+    local vector_zero = Vector.new(0, 20)
+
+    local left, right, zero = Vector.new(5, 10),  Vector.new(0.2, 0.1), Vector.new(0, 2) -- vector / 2
+    local left_div, right_div, zero_div = vector/2, 2/vector, vector_zero/10
+
+    local left_correct, right_correct, zero_correct = left_div == left, right_div == right, zero_div == zero
+    assert(left_correct, "Error in division system! " .. "Expected: " .. left .. " returning: " .. left_div)
+    assert(right_div, "Error in division system! " .. "Expected: " .. right .. " returning: " .. right_div)
+    assert(zero_div, "Error in division system! " .. "Expected: " .. zero .. " returning: " .. zero_div)
+end
+
 function VectorDivisionTest.test()
     for _, case in ipairs(test) do
         test_div_by_zero(case.name, case.left, case.right, tostring(case.message))
     end
+    test_division()
 end
 
 return VectorDivisionTest
