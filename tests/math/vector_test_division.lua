@@ -34,8 +34,8 @@ local function test_division()
 
     local left_correct, right_correct, zero_correct = left_div == left, right_div == right, zero_div == zero
     assert(left_correct, "Error in division system! " .. "Expected: " .. left .. " returning: " .. left_div)
-    assert(right_div, "Error in division system! " .. "Expected: " .. right .. " returning: " .. right_div)
-    assert(zero_div, "Error in division system! " .. "Expected: " .. zero .. " returning: " .. zero_div)
+    assert(right_correct, "Error in division system! " .. "Expected: " .. right .. " returning: " .. right_div)
+    assert(zero_correct, "Error in division system! " .. "Expected: " .. zero .. " returning: " .. zero_div)
 end
 
 function VectorDivisionTest.test()
