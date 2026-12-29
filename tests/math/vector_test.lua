@@ -31,20 +31,8 @@ local function test_distance()
     distance.test()
 end
 local function test_add()
-    -- vector 1
-    local v1x, v1y = 1, 2
-    local v1 = Vector.new(v1x, v1y)
-    -- vector 2
-    local v2x, v2y = 10, 20
-    local v2 = Vector.new(v2x, v2y)
-    -- correct vector account
-    local x_sum, y_sum = 11, 22
-
-    local vector_sum = v1 + v2
-
-    local correct_x, correct_y = vector_sum.x == x_sum, vector_sum.y == y_sum
-    assert(correct_x, "The sum of vector x is incorrect! expected: " .. tostring(x_sum) .. " | returning: " .. tostring(vector_sum.x))
-    assert(correct_y, "The sum of vector y is incorrect! expected: " .. tostring(y_sum) .. " | returning: " .. tostring(vector_sum.y))
+    local add = require("tests.math.vector_tests.arithmetic_operators.vector_addition")
+    add.test()
 end
 
 local function test_sub()
@@ -105,8 +93,9 @@ function VectorTest.test()
     test_unpack()
     print("Tests on the mathematics behind vector distance")
     test_distance()
-
-    runner.run("Tests of the mathematics of the vector addition system", test_add)
+    -- Only Vector + Vector tests
+    print("Tests of the mathematics of the vector addition system")
+    test_add()
     runner.run("Tests of the mathematics of the vector subtraction system", test_sub)
     runner.run("Tests of the mathematics of the vector multiply system", test_mul)
     print("Tests of the mathematics of the vector division system")
