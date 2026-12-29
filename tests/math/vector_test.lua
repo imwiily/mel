@@ -78,14 +78,17 @@ local function test_division()
     test_division.test()
 end
 
+local runner = require("tests.runner")
+
 function VectorTest.test()
-    test_inverted_argument_in_new()
+    runner.run("Invalid argument test in vector creation", test_inverted_argument_in_new)
+    print("Tests of the mathematics behind vector length")
     test_length()
-    test_add()
-    test_sub()
-    test_mul()
+    runner.run("Tests of the mathematics of the vector addition system", test_add)
+    runner.run("Tests of the mathematics of the vector subtraction system", test_sub)
+    runner.run("Tests of the mathematics of the vector multiply system", test_mul)
+    print("Tests of the mathematics of the vector division system")
     test_division()
-    print("Vector tests passed")
 end
 
 return VectorTest
