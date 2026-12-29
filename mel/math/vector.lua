@@ -33,4 +33,22 @@ function Vector:lengthSquared()
     return (self.x^2) + (self.y^2)
 end
 
+function Vector.__add(v1, v2)
+    local x = v1.x + v2.x
+    local y = v1.y + v2.y
+    return Vector.new(x,y)
+end
+
+function Vector.__sub(v1, v2)
+    local x = v1.x - v2.x
+    local y = v1.y - v2.y
+    return Vector.new(x,y)
+end
+
+function Vector.__unm(v1)
+    local x = v1.x * - 1
+    local y = v1.y * - 1
+    return Vector.new(x,y)
+end
+
 return Vector
