@@ -33,8 +33,8 @@ function Vector:lengthSquared()
     return (self.x^2) + (self.y^2)
 end
 
-function Vector:isVector()
-    return getmetatable(self) == Vector
+local function isVector(v1)
+    return getmetatable(v1) == Vector
 end
 
 function Vector.__add(v1, v2)
@@ -57,7 +57,7 @@ end
 
 function Vector.__mul(vector, scalar)
     if type(vector) == "number" then vector, scalar = scalar, vector end
-    if vector:isVector() ~= true then
+    if not isVector(vector) then
         error("The argument sent is not a vector", 2)
     end
     if type(scalar) ~= "number" then
@@ -71,13 +71,15 @@ end
 
 function Vector.__div(vector, scalar)
     if type(vector) == "number" then vector, scalar = scalar, vector end
-    if vector:isVector() ~= true then
+    if not isVector(vector) then
         error("The argument sent is not a vector", 2)
     end
     if type(scalar) ~= "number" then
         error("the argument sent is not a number", 2)
     end
-
+    if scalar == 0 then
+        error("Can't divide a vector by 0", 2)
+    end
     local x = vector.x / scalar
     local y = vector.y / scalar
     return Vector.new(x,y)
