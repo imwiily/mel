@@ -48,9 +48,9 @@ end
 local runner = require("tests.runner")
 function VectorDivisionTest.test()
     for _, case in ipairs(test) do
-        runner.subrun(case.name, function ()
+        runner.run(case.name, function ()
             test_div_by_zero(case.name, case.left, case.right, tostring(case.message))
-        end)
+        end, true)
     end
     test_division()
 end

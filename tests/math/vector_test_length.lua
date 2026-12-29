@@ -27,9 +27,11 @@ end
 local runner = require("tests.runner")
 function LengthTest.test()
     for _, case in ipairs(data_test) do
-        runner.subrun(case.name, function ()
+        runner.run(case.name, 
+        function ()
             function_test(case.name, case.x, case.y, case.expected)
-        end)
+        end,
+        true)
         
     end
 end
