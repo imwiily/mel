@@ -15,10 +15,14 @@ end
 
 local function test_length()
     local x, y = 6, 8
-    -- The result of lenght 10
+    -- do the math
+    local length = math.sqrt(x * x + y * y)
     local vector = Vector.new(x, y)
-    local result_is_correct = vector:length() == 10
-    assert(result_is_correct, "the length function is return a incorret value.")
+    -- do vector length
+    local vector_length = vector:length()
+    -- compare both values
+    local result_is_correct = vector_length == length
+    assert(result_is_correct, "the length function is return a incorret value. Expected: " .. tostring(length) .. " , returning " .. tostring(vector_length))
 
 end
 
