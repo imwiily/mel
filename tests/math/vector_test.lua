@@ -3,31 +3,31 @@ local Vector = require("mel.math.vector")
 local VectorTest = {}
 
 local function test_length()
-    local length = require("tests.math.vector_tests.lenght_test")
+    local length = require("tests.math.vector_tests.function.lenght_test")
     length.test()
 end
 
 local function test_creation()
-    local creation = require("tests.math.vector_tests.creation_tests")
+    local creation = require("tests.math.vector_tests.function.creation_tests")
     creation.test()
 end
 
 local function test_clone()
-    local clone = require("tests.math.vector_tests.clone_test")
+    local clone = require("tests.math.vector_tests.function.clone_test")
     clone.test()
 end
 local function test_unpack()
-    local unpack = require("tests.math.vector_tests.unpack_test")
+    local unpack = require("tests.math.vector_tests.function.unpack_test")
     unpack.test()
 end
 
 local function test_length_squared()
-    local lenght_squared = require("tests.math.vector_tests.lenght_squared_test")
+    local lenght_squared = require("tests.math.vector_tests.function.lenght_squared_test")
     lenght_squared.test()
 end
 
 local function test_distance()
-    local distance = require("tests.math.vector_tests.distance_tests")
+    local distance = require("tests.math.vector_tests.function.distance_tests")
     distance.test()
 end
 local function test_add()
@@ -86,7 +86,7 @@ local function test_mul()
 end
 
 local function test_division()
-    local test_division = require("tests.math.vector_tests.division_test")
+    local test_division = require("tests.math.vector_tests.function.division_test")
     test_division.test()
 end
 
