@@ -70,6 +70,11 @@ function Vector.__mul(vector, scalar)
 end
 
 function Vector.__div(vector, scalar)
+    local reverse = false;
+    if type(vector) == "number" then
+        vector, scalar = scalar, vector 
+        reverse = true
+    end
     if not isVector(vector) then
         error("The argument sent is not a vector", 2)
     end
@@ -81,17 +86,13 @@ function Vector.__div(vector, scalar)
     end
     local x = nil
     local y = nil
-    local reverse = false;
-    if type(vector) == "number" then
-        vector, scalar = scalar, vector 
-        reverse = true
-    end
     if reverse then
         x = scalar / vector.x
         y = scalar / vector.y
+    else
+        x = vector.x / scalar
+        y = vector.y / scalar
     end
-    x = vector.x / scalar
-    y = vector.y / scalar
     return Vector.new(x,y)
 end
 
