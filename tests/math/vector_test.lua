@@ -2,22 +2,24 @@ local Vector = require("mel.math.vector")
 
 local VectorTest = {}
 
-local function test_inverted_argument_in_new()
-    local x, y = 10, 20
-    local v = Vector.new(x,y)
-    local v_is_vector = getmetatable(v) == Vector
-    assert(v_is_vector, "The vector created is not a MEL Vector")
-    local vx_is_x = v.x == x
-    local vy_is_y = v.y == y
-    assert(vx_is_x, "x value expected: ".. tostring(x) .. " | x received: " .. tostring(v.x))
-    assert(vy_is_y, "y value expected: ".. tostring(y) .. " | y received: " .. tostring(v.y))
-end
-
 local function test_length()
-    local Length = require("tests.math.vector_test_length")
-    Length.test()
+    local length = require("tests.math.vector_tests.lenght_test")
+    length.test()
 end
 
+local function test_creation()
+    local creation = require("tests.math.vector_tests.vector_creation_tests")
+    creation.test()
+end
+
+local function test_clone()
+    local clone = require("tests.math.vector_tests.clone_test")
+    clone.test()
+end
+local function test_unpack()
+    local unpack = require("tests.math.vector_tests.unpack_test")
+    unpack.test()
+end
 local function test_add()
     -- vector 1 
     local v1x, v1y = 1, 2
@@ -74,16 +76,22 @@ local function test_mul()
 end
 
 local function test_division()
-    local test_division = require("tests.math.vector_test_division")
+    local test_division = require("tests.math.vector_tests.division_test")
     test_division.test()
 end
 
 local runner = require("tests.runner")
 
 function VectorTest.test()
-    runner.run("Invalid argument test in vector creation", test_inverted_argument_in_new)
+    -- runner.run("Invalid argument test in vector creation", test_inverted_argument_in_new)
+    print("Vector creation system tests")
+    test_creation()
     print("Tests of the mathematics behind vector length")
     test_length()
+    print("Tests on the vector cloning function")
+    test_clone()
+    print("Tests on the vector unpacking system")
+    test_unpack()
     runner.run("Tests of the mathematics of the vector addition system", test_add)
     runner.run("Tests of the mathematics of the vector subtraction system", test_sub)
     runner.run("Tests of the mathematics of the vector multiply system", test_mul)

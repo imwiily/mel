@@ -1,7 +1,13 @@
+---@class Vector
+---@field x number
+---@field y number
 local Vector = {}
 
 Vector.__index = Vector
 
+---@param x? number
+---@param y? number
+---@return Vector
  function Vector.new(x, y)
     if x == nil then x = 0 end
     if y == nil then y = 0 end
@@ -12,23 +18,28 @@ Vector.__index = Vector
     setmetatable(vector, Vector)
     return vector
 end
-
+---@return number
 function Vector:length()
     return math.sqrt(self:lengthSquared())
 end
 
+---@return Vector 
 function Vector:clone()
     return Vector.new(self.x, self.y)
 end
 
+---@return number x # Horizontal coordinate
+---@return number y # Vertical coordinate
 function Vector:unpack()
     return self.x, self.y
 end
-
+---@param other Vector
+---@return number
 function Vector:distance(other)
     return math.sqrt((other.x - self.x) ^2 + (other.y - self.y)^2)
 end
 
+---@return number
 function Vector:lengthSquared()
     local x, y = self.x, self.y
     return x * x + y * y

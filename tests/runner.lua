@@ -16,7 +16,7 @@ function Runner.run(name, test_function, subrun)
         succeeds = succeeds + 1
     else 
         print(VERMELHO .. prefix .. "[FAIL]" .. name .. RESET) 
-        print(VERMELHO .. "Error message:" .. message .. RESET)
+        print(VERMELHO .. prefix .. "Error message:" .. message .. RESET)
         fails = fails + 1
     end
     passed = passed + 1

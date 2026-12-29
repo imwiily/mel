@@ -15,7 +15,6 @@ local test = {
     { name = "Testing dividing a zero vector.y by scalar ~= 0", left = 10, right = vector_y_zero, message = "Can't divide a scalar by vector zero" },
     { name = "Testing dividing a vector by nil", left = vector, right = nil, message = "Invalid argument" }
 
-    -- 
 }
 
 local function divide(left, number) return left / number end
