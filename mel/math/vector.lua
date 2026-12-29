@@ -81,10 +81,11 @@ local function get_arguments(first_argument, second_argument)
         number = second_argument
         reverse = false
     end
-    if type(number) ~= "number" then error("Invalid argument, must use a number! You can't divide a vector using a " .. type(number)) end
     if not isVector(vector) then
         error("The first argument sent is not a vector", 2)
     end
+    if type(number) ~= "number" then error("Invalid argument, must use a number! You can't divide a vector using a " .. type(number)) end
+
     return vector, number, reverse
 end
 function Vector.__div(vector, scalar)
