@@ -46,8 +46,15 @@ function Vector.__sub(v1, v2)
 end
 
 function Vector.__unm(v1)
-    local x = v1.x * - 1
-    local y = v1.y * - 1
+    local x = -v1.x
+    local y = -v1.y
+    return Vector.new(x,y)
+end
+
+function Vector.__mul(vector, number)
+    if type(vector) == "number" then vector, number = number, vector end
+    local x = vector.x * number
+    local y = vector.y * number
     return Vector.new(x,y)
 end
 
