@@ -2,90 +2,33 @@ local LenghtTest = {}
 
 local Vector = require("mel.math.vector")
 
-local function common_length_case()
-    local x, y = 6, 8
+local data_test = {
+    { name = "common_length_case", x = 6, y = 8, expected = 10 },
+    { name = "zero_length_case", x = 0, y = 0, expected = 0 },
+    { name = "x_zero_length_case", x = 5, y = 0, expected = 5 },
+    { name = "y_zero_length_case", x = 0, y = 5, expected = 5 },
+    { name = "x_negative_length_case", x = -6, y = 8, expected = 10 },
+    { name = "y_negative_length_case", x = 6, y = -8, expected = 10 },
+    { name = "y_negative_zero_lenght_case", x = 0, y = -5, expected = 5 },
+    { name = "x_negative_zero_lenght_case", x = -5, y = 0, expected = 5 } 
+}
+
+local function function_test(name ,x, y, expected)
     -- expected value
-    local length = 10
     local vector = Vector.new(x, y)
     -- do vector length
     local vector_length = vector:length()
     -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "Error in common_length_case test. " .. 
-    "Expected: " .. tostring(length) .. " , returning " .. tostring(vector_length))
-end
-
-local function zero_length_case()
-    local x, y = 0, 0
-    -- expected value
-    local length = 0
-    local vector = Vector.new(x,y)
-    -- do vector length
-    local vector_length = vector:length()
-    -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "Error in zero_length_case test. " .. 
-    "Expected: " .. length .. ", returning: " .. tostring(vector_length))
-end
-
-local function x_zero_length_case()
-    local x, y = 0, 5
-    -- expected value
-    local length = 5
-    local vector = Vector.new(x,y)
-    -- do vector length
-    local vector_length = vector:length()
-    -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "Error in x_zero_length_case test. " .. 
-    "Expected: " .. length .. ", returning: " .. tostring(vector_length))
-end
-local function y_zero_length_case()
-    local x, y = 5, 0
-    -- expected value
-    local length = 5
-    local vector = Vector.new(x,y)
-    -- do vector length
-    local vector_length = vector:length()
-    -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "Error in y_zero_length_case test. " .. 
-    "Expected: " .. length .. ", returning: " .. tostring(vector_length))
-end
-
-local function x_negative_length_case()
-    local x, y = -6, 8
-    -- expected value
-    local length = 10
-    local vector = Vector.new(x,y)
-    -- do vector length
-    local vector_length = vector:length()
-    -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "Error in x_negative_length_case test. " .. 
-    "Expected: " .. length .. ", returning: " .. tostring(vector_length))
-end
-
-local function y_negative_length_case()
-    local x, y = 6, -8
-    -- expected value
-    local length = 10
-    local vector = Vector.new(x,y)
-    -- do vector length
-    local vector_length = vector:length()
-    -- compare both values
-    local result_is_correct = vector_length == length
-    assert(result_is_correct, "Error in y_negative_length_case test. " .. 
-    "Expected: " .. length .. ", returning: " .. tostring(vector_length))
+    local result_is_correct = vector_length == expected
+    assert(result_is_correct, "Error in " .. name .. " test. " .. 
+    "Expected: " .. tostring(expected) .. " , returning " .. tostring(vector_length))
+    print("test: " .. name .. " passed")
 end
 
 function LenghtTest.test()
-    common_length_case()
-    zero_length_case()
-    x_zero_length_case()
-    y_zero_length_case()
-    x_negative_length_case()
-    y_negative_length_case()
+    for _, case in ipairs(data_test) do
+        function_test(case.name, case.x, case.y, case.expected)
+    end
 end
 
 return LenghtTest
