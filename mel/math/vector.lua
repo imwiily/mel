@@ -72,7 +72,7 @@ end
 function Vector.__div(vector, scalar)
     local reverse = false;
     if type(vector) == "number" then
-        vector, scalar = scalar, vector 
+        vector, scalar = scalar, vector
         reverse = true
     end
     if not isVector(vector) then
@@ -81,15 +81,22 @@ function Vector.__div(vector, scalar)
     if type(scalar) ~= "number" then
         error("the argument sent is not a number", 2)
     end
-    if scalar == 0 then
-        error("Can't divide a vector by 0", 2)
-    end
-    local x = nil
-    local y = nil
+    local x, y
     if reverse then
-        x = scalar / vector.x
-        y = scalar / vector.y
+        if vector.x ~= 0 then
+             x = scalar / vector.x
+        else
+            error("Can't divide a number by 0", 2)
+        end
+        if vector.y ~= 0 then
+             y = scalar / vector.y
+        else
+            error("Can't divide a number by 0", 2)
+        end
     else
+        if scalar == 0 then
+            error("Can't divide a number by 0", 2)
+        end
         x = vector.x / scalar
         y = vector.y / scalar
     end
