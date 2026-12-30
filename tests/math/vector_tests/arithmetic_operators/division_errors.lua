@@ -17,7 +17,7 @@ local tests = {
     { name = "Testing dividing a number with a zero vector", left = 10, right = Vector.new(), message = "Can't divide" },
     { name = "Testing dividing a zero with vector", left = 0, right = Vector.new(0,5), message = "Can't divide" },
     { name = "Testing dividing a zero vector with zero", left = Vector.new(0, 0), right = 0, message = "Can't divide" },
-    { name = "Testing dividing a string that look like number with vector", left = vector, right = "2", message = "Invalid argument" }, -- Maybe fail?
+    { name = "Testing dividing a string that look like number with vector", left = vector, right = "2", message = "Invalid argument" },
     { name = "Testing dividing a string with vector", left = "abc", right = vector, message = "not a vector" },
 }
 
