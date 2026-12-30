@@ -130,11 +130,11 @@ Escolha pares de componentes bem diferentes para revelar trocas de eixo. A01 já
 Preste atenção à ordem. Inverter os operandos inverte o sinal do resultado.
 
 - [x] **S01** · `V(5, 6) - V(2, 1)` → `(3, 5)` — Subtrair por componente.
-- [ ] **S02** · `V(2, 1) - V(5, 6)` → `(-3, -5)` — Inverter os operandos.
-- [ ] **S03** · `V(3, -4) - V(3, -4)` → `(0, 0)` — Subtrair valores iguais.
-- [ ] **S04** · `V(3, -4) - V()` → `(3, -4)` — Zero à direita.
-- [ ] **S05** · `V() - V(3, -4)` → `(-3, 4)` — Zero à esquerda.
-- [ ] **S06** · `V(-1.5, 3) - V(-2, 0.5)` → `(0.5, 2.5)` — Subtrair um componente negativo e uma fração.
+- [x] **S02** · `V(2, 1) - V(5, 6)` → `(-3, -5)` — Inverter os operandos.
+- [x] **S03** · `V(3, -4) - V(3, -4)` → `(0, 0)` — Subtrair valores iguais.
+- [x] **S04** · `V(3, -4) - V()` → `(3, -4)` — Zero à direita.
+- [x] **S05** · `V() - V(3, -4)` → `(-3, 4)` — Zero à esquerda.
+- [x] **S06** · `V(-1.5, 3) - V(-2, 0.5)` → `(0.5, 2.5)` — Subtrair um componente negativo e uma fração.
 
 ## 09 · Negação · __unm
 

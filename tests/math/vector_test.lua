@@ -36,20 +36,8 @@ local function test_add()
 end
 
 local function test_sub()
-    -- vector 1
-    local v1x, v1y = 5, 6
-    local v1 = Vector.new(v1x, v1y)
-    -- vector 2
-    local v2x, v2y = 2, 1
-    local v2 = Vector.new(v2x, v2y)
-    -- correct vector account
-    local x_sub, y_sub = 3, 5
-
-    local vector_sub = v1 - v2
-
-    local correct_x, correct_y = vector_sub.x == x_sub, vector_sub.y == y_sub
-    assert(correct_x, "The sub of vector x is incorrect! expected: " .. tostring(x_sub) .. " | returning: " .. tostring(vector_sub.x))
-    assert(correct_y, "The sub of vector y is incorrect! expected: " .. tostring(y_sub) .. " | returning: " .. tostring(vector_sub.y))
+    local subtraction = require("tests.math.vector_tests.arithmetic_operators.vector_subtraction")
+    subtraction.test()
 end
 
 local function test_mul()
