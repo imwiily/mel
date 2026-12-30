@@ -14,7 +14,7 @@ local tests = {
 local function test_function(v1, v2, expected)
     local distance = v1:distance(v2)
     local is_expected = distance == expected
-    assert(is_expected, assert("Error to calculate distance! Expected value: " .. expected .. ", calculated value: " .. distance))
+    assert(is_expected, "Error to calculate distance! Expected value: " .. expected .. ", calculated value: " .. distance)
 end
 
 local function floating_test()
@@ -23,17 +23,13 @@ local function floating_test()
     local expected = 1.41421356237
     local distance = v1:distance(v2)
     local is_close = math.abs(distance - expected) < 0.000001
-    local is_expected = false
-    if is_close then
-        is_expected = true
-    end
-    assert(is_expected, "Error to calculate distance! Expected value: " .. expected .. ", calculated value: " .. distance)
+    assert(is_close, "Error to calculate distance! Expected value: " .. expected .. ", calculated value: " .. distance)
 end
 
 local function same_object_both_side()
     local v = Vector.new(7, -2)
     local distance = v:distance(v)
-    local is_expected = math.ceil(distance) == 0
+    local is_expected = distance == 0
     assert(is_expected, "Error to calculate distance! Expected value: " .. 0 .. ", calculated value: " .. tostring(distance))
 end
 

@@ -23,7 +23,7 @@ local function function_test(name ,x, y, expected)
     -- compare both values.
     local result_is_correct = vector_length == expected
     assert(result_is_correct, "Error in " .. name .. " test. " ..
-    "Expected: " .. tostring(expected) .. " , returning " .. tostring(math.floor(vector_length)))
+    "Expected: " .. tostring(expected) .. " , returning " .. tostring(vector_length))
 end
 
 local function floating_test()
@@ -31,11 +31,7 @@ local function floating_test()
     local expected = 1.41421356237
     local length = v:length()
     local is_close = math.abs(length - expected) < 0.000001
-    local is_expected = false
-    if is_close then
-        is_expected = true
-    end
-    assert(is_expected, assert("Error to calculate distance! Expected value: " .. expected .. ", calculated value: " .. tostring(length)))
+    assert(is_close, assert("Error to calculate distance! Expected value: " .. expected .. ", calculated value: " .. tostring(length)))
 end
 
 local runner = require("tests.runner")
