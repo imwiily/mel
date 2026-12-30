@@ -1,4 +1,5 @@
 local Vector = require("mel.math.vector")
+local Transform = require("mel.components.transform")
 
 local mel = {
     name = "Mel",
@@ -7,7 +8,8 @@ local mel = {
     description = "Made with Lua and LÖVE",
 
     -- Vector
-    Vector = Vector
+    Vector = Vector,
+    Transform = Transform
 }
 
 return mel
