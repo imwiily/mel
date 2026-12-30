@@ -103,7 +103,6 @@ function VectorTest.test()
     test_division_errors()
     print("Tests in preservation of the vector")
     test_preservation()
-    runner.status()
 end
 
 return VectorTest
