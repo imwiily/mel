@@ -31,27 +31,27 @@ local function test_distance()
     distance.test()
 end
 local function test_add()
-    local add = require("tests.math.vector_tests.arithmetic_operators.vector_addition")
+    local add = require("tests.math.vector_tests.arithmetic_operators.addition")
     add.test()
 end
 
 local function test_sub()
-    local subtraction = require("tests.math.vector_tests.arithmetic_operators.vector_subtraction")
+    local subtraction = require("tests.math.vector_tests.arithmetic_operators.subtraction")
     subtraction.test()
 end
 
 local function test_unm()
-    local unm = require("tests.math.vector_tests.arithmetic_operators.vector_negation")
+    local unm = require("tests.math.vector_tests.arithmetic_operators.negation")
     unm.test()
 end
 
 local function test_mul()
-    local multiply = require("tests.math.vector_tests.arithmetic_operators.vector_multiply")
+    local multiply = require("tests.math.vector_tests.arithmetic_operators.multiply")
     multiply.test()
 end
 
 local function test_division()
-    local test_division = require("tests.math.vector_tests.function.division_test")
+    local test_division = require("tests.math.vector_tests.arithmetic_operators.division")
     test_division.test()
 end
 

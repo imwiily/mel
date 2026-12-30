@@ -22,7 +22,7 @@ local function test_mul(v, scalar, v_expected, right)
     local x_same = result.x == v_expected.x
     local y_same = result.y == v_expected.y
     assert(x_same, "Error in multiply vector system! Expected x: " .. v_expected.x .. ", calculated: " .. result.x)
-    assert(y_same, "Error in multiply vector system! Expected t: " .. v_expected.y .. ", calculated: " .. result.y)
+    assert(y_same, "Error in multiply vector system! Expected y: " .. v_expected.y .. ", calculated: " .. result.y)
 end
 
 local runner = require("tests.runner")
