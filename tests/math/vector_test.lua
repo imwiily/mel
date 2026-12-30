@@ -62,7 +62,7 @@ local function test_division()
 end
 
 local function test_division_errors()
-    local test_division_error = require("tests.math.vector_tests.arithmetic_operators.division_erros")
+    local test_division_error = require("tests.math.vector_tests.arithmetic_operators.division_errors")
     test_division_error.test()
 end
 
