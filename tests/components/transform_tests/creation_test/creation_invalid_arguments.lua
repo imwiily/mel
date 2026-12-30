@@ -3,7 +3,6 @@ local CreateWithInvalidArgs = {}
 local vector = require("mel.math.vector").new(10,10)
 local invalid_argument_test = {
     {name = "Trying to construct Transform with String, number, vector", a1 = "string", a2 = 2, a3 = vector},
-    {name = "Trying to construct Transform with vector, number, vector", a1 = vector, a2 = 1, a3 = vector},
     {name = "Trying to construct Transform with vector, string, vector", a1 = vector, a2 = "string", a3 = vector},
     {name = "Trying to construct Transform with vector, number, string", a1 = vector, a2 = 1 , a3 = "string"}
 }
