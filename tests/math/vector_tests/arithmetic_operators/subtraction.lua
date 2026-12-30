@@ -13,11 +13,11 @@ local tests = {
 ---@param v2 Vector
 ---@param v_expected Vector
 local function test_subtraction(v1, v2, v_expected)
-    local v_sum = v1 - v2
-    local correct_x = v_sum.x == v_expected.x
-    local correct_y = v_sum.y == v_expected.y
-    assert(correct_x, "The sum of vector x is incorrect! Expected: " .. tostring(v_expected.x) .. " | calculated: " .. tostring(v_sum.x))
-    assert(correct_y, "The sum of vector y is incorrect! expected: " .. tostring(v_expected.y) .. " | calculated: " .. tostring(v_sum.y))
+    local v_sub = v1 - v2
+    local correct_x = v_sub.x == v_expected.x
+    local correct_y = v_sub.y == v_expected.y
+    assert(correct_x, "The subtraction of vector x is incorrect! Expected: " .. tostring(v_expected.x) .. " | calculated: " .. tostring(v_sub.x))
+    assert(correct_y, "The subtraction of vector y is incorrect! expected: " .. tostring(v_expected.y) .. " | calculated: " .. tostring(v_sub.y))
 end
 
 local runner = require("tests.runner")

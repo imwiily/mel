@@ -33,8 +33,8 @@ local function fraction_division_test()
     local y_expected = 0.66666666667
     local x_is_close = math.abs(v_result.x - x_expected) < 0.000001
     local y_is_close = math.abs(v_result.y - y_expected) < 0.000001
-    assert(x_is_close, assert("Error to calculate distance! Expected value: " .. x_expected .. ", calculated value: " .. tostring(v_result.x)))
-    assert(y_is_close, assert("Error to calculate distance! Expected value: " .. y_expected .. ", calculated value: " .. tostring(v_result.y)))
+    assert(x_is_close, "Error to calculate distance! Expected value: " .. x_expected .. ", calculated value: " .. tostring(v_result.x))
+    assert(y_is_close, "Error to calculate distance! Expected value: " .. y_expected .. ", calculated value: " .. tostring(v_result.y))
 end
 
 local runner = require("tests.runner")

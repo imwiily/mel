@@ -198,12 +198,12 @@ O caso E03 usa uma tabela comum. E08 usa outra instância de Vector. Mesmo tendo
 - [x] **E05** · `10 / V(0, 20)` → Erro com `Can't divide a scalar by vector zero` — X nulo no denominador.
 - [x] **E06** · `10 / V(10, 0)` → Erro com `Can't divide a scalar by vector zero` — Y nulo no denominador.
 - [x] **E07** · `V(10, 20) / nil` → Erro com `Invalid argument` — Ausência de divisor.
-- [ ] **E08** · `V(10, 20) / V(2, 4)` → Erro com `Invalid argument` — Outro vetor como divisor.
-- [ ] **E09** · `10 / V()` → Erro com `Can't divide a scalar by vector zero` — Os dois componentes são zero.
-- [ ] **E10** · `0 / V(0, 5)` → Erro com `Can't divide a scalar by vector zero` — Numerador zero não elimina a divisão por zero em X.
-- [ ] **E11** · `V() / 0` → Erro com `Can't divide a number by 0` — Vetor zero dividido por zero.
-- [ ] **E12** · `V(10, 20) / "2"` → Erro com `Invalid argument` — Texto com aparência de número.
-- [ ] **E13** · `"abc" / V(10, 20)` → Erro com `not a vector` — Operando inválido à esquerda.
+- [x] **E08** · `V(10, 20) / V(2, 4)` → Erro com `Invalid argument` — Outro vetor como divisor.
+- [x] **E09** · `10 / V()` → Erro com `Can't divide a scalar by vector zero` — Os dois componentes são zero.
+- [x] **E10** · `0 / V(0, 5)` → Erro com `Can't divide a scalar by vector zero` — Numerador zero não elimina a divisão por zero em X.
+- [x] **E11** · `V() / 0` → Erro com `Can't divide a number by 0` — Vetor zero dividido por zero.
+- [x] **E12** · `V(10, 20) / "2"` → Erro com `Invalid argument` — Texto com aparência de número.
+- [x] **E13** · `"abc" / V(10, 20)` → Erro com `not a vector` — Operando inválido à esquerda.
 
 ## 14 · Identidade, metatable e preservação dos operandos
 

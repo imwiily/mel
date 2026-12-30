@@ -8,7 +8,7 @@ local tests = {
     { name = "Multiplication error: impossible with nil", left = v, right = nil, error = "not a number" },
     { name = "Multiplication error: impossible with table", left = v, right = {}, error = "not a number" },
     { name = "Multiplication error: impossible with vector", left = v, right = Vector.new(3,4), error = "not a number" },
-    { name = "Multiplication error: impossible with vector", left = "abc", right = v, error = "not a vector" }
+    { name = "Multiplication error: impossible with string", left = "abc", right = v, error = "not a vector" }
 }
 
 local function multiply(left, right)
