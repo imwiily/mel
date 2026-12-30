@@ -23,7 +23,7 @@ local tests = {
 
 local function divide(left, number) return left / number end
 
-local function test_div_by_zero(name, left, right, error)
+function VectorDivisionErrors.test_div_by_zero(left, right, error)
     local ok, message = pcall(divide, left, right)
     assert(not ok, "Error in division by zero! " .. "Expected error: " .. error .. " | Actual error: " .. tostring(message))
     assert(string.find(message, error, 1, true), "unexpected error: " .. tostring(message))
@@ -33,7 +33,7 @@ local runner = require("tests.runner")
 function VectorDivisionErrors.test()
     for _, case in ipairs(tests) do
         runner.run(case.name, function ()
-            test_div_by_zero(case.name, case.left, case.right, tostring(case.message))
+            VectorDivisionErrors.test_div_by_zero(case.left, case.right, tostring(case.message))
         end, true)
     end
 end

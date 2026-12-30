@@ -172,16 +172,16 @@ O caso E03 usa uma tabela comum. E08 usa outra instância de Vector. Mesmo tendo
 
 Em cada caso, recrie `a = V(6, -8)` e `b = V(2, 4)`. Confira os valores indicados, a metatable do resultado e os campos originais após a operação. O resultado deve ser uma instância diferente de cada vetor usado. Compare referências com `rawequal` para o teste continuar válido quando existir `__eq`.
 
-- [ ] **P01** · `a + b` → `(8, -4)` — Preservar os dois vetores.
-- [ ] **P02** · `a - b` → `(4, -12)` — Preservar os dois vetores.
-- [ ] **P03** · `-a` → `(-6, 8)` — Negar sem alterar a.
-- [ ] **P04** · `a * 1` → `(6, -8)` — Mesmo com valores iguais, devolver outra instância.
-- [ ] **P05** · `2 * a` → `(12, -16)` — Escalar à esquerda.
-- [ ] **P06** · `a / 1` → `(6, -8)` — Divisão por um também cria outra instância.
-- [ ] **P07** · `24 / a` → `(4, -3)` — Preservar o denominador.
-- [ ] **P08** · `a + a` → `(12, -16)` — Usar a mesma referência nos dois lados.
-- [ ] **P09** · `a:distance(b)` → `≈ 12.64911064067` — Após a leitura, ambos devem manter suas coordenadas.
-- [ ] **P10** · `a / 0` → `Erro e a = (6, -8)` — Após capturar o erro, verificar a novamente.
+- [x] **P01** · `a + b` → `(8, -4)` — Preservar os dois vetores.
+- [x] **P02** · `a - b` → `(4, -12)` — Preservar os dois vetores.
+- [x] **P03** · `-a` → `(-6, 8)` — Negar sem alterar a.
+- [x] **P04** · `a * 1` → `(6, -8)` — Mesmo com valores iguais, devolver outra instância.
+- [x] **P05** · `2 * a` → `(12, -16)` — Escalar à esquerda.
+- [x] **P06** · `a / 1` → `(6, -8)` — Divisão por um também cria outra instância.
+- [x] **P07** · `24 / a` → `(4, -3)` — Preservar o denominador.
+- [x] **P08** · `a + a` → `(12, -16)` — Usar a mesma referência nos dois lados.
+- [x] **P09** · `a:distance(b)` → `≈ 12.64911064067` — Após a leitura, ambos devem manter suas coordenadas.
+- [x] **P10** · `a / 0` → `Erro e a = (6, -8)` — Após capturar o erro, verificar a novamente.
 
 ## 15 · Integração com o MEL
 
