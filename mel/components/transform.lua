@@ -3,7 +3,7 @@ local Transform = {}
 
 local function verify(argument, number, need_be)
     if argument == nil then return end
-    if not type(argument) == "number" or not (getmetatable(argument) == require("mel").Vector) then
+    if type(argument) ~= "number" and (getmetatable(argument) ~= require("mel").Vector) then
         error("Invalid Transform construction argument#" .. number .. ": argument number #" .. number .. " need be a " .. need_be .. "! Recieved argument: " .. type(argument))
     end
 end
