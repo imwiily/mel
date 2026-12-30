@@ -1,42 +1,5 @@
 # MEL · Checklist de testes do Vector 2D
 
-**Aula 08** · Lua e LÖVE · Versão 0.1.0-dev · 29 de dezembro de 2026
-[Implementação de Vector](https://github.com/imwiily/mel/blob/cfa4e4b9fd6832272f0f356cf68d2bb3c8b548cb/mel/math/vector.lua) · [Suíte revisada](https://github.com/imwiily/mel/tree/cfa4e4b9fd6832272f0f356cf68d2bb3c8b548cb/tests) · [Runner](https://github.com/imwiily/mel/blob/cfa4e4b9fd6832272f0f356cf68d2bb3c8b548cb/tests/runner.lua)
-
-**117 cenários** · 23 já verificados pela suíte · 94 a acrescentar · 6 decisões de API à parte
-
-**Comece por N02.** Crie um vetor sem argumentos. Confira se ele tem a metatable de Vector e se cada coordenada vale zero. Troque uma expectativa de propósito, rode a suíte e confira se o erro identifica o eixo correto. Restaure o valor antes de marcar a caixa.
-
-## Como usar
-
-- `V(x, y)` abrevia `Vector.new(x, y)`. O exemplo `(3, 4)` após a seta representa um vetor com `x = 3` e `y = 4`. Em `unpack()`, espere dois retornos separados.
-- **[x]** indica uma expectativa já verificada diretamente no commit revisado. **[ ]** indica um teste a escrever. Marque as caixas conforme avançar. Os 20 testes do Runner incluem 23 cenários desta lista porque uma chamada pode reunir várias operações.
-- Em cada teste, prepare os dados, execute a operação e compare o resultado com valores definidos de antemão. Use o identificador do caso no nome exibido pelo Runner. Inclua o esperado e o recebido na mensagem de falha.
-- Para vetores, confira X e Y individualmente. Os casos P01 a P10 testam também se o resultado é um novo Vector e se os operandos permanecem intactos. Para comparar a identidade das tabelas, use `rawequal`.
-- **≈** indica aproximação. Para os números deste roteiro, aceite uma diferença absoluta de até `0.000001`. Em vetores, aplique a tolerância a cada coordenada.
-- Para erros esperados, coloque só a operação sob teste dentro de `pcall`. Confira se ela falhou e se a mensagem contém o trecho indicado, ignorando caminho e número da linha. Uma falha por outro motivo deve reprovar o teste.
-
-## Progresso por assunto
-
-| Casos | Assunto | Já cobertos | A escrever |
-|---|---|---:|---:|
-| N01–N10 | Construtor · Vector.new | 1 | 9 |
-| C01–C06 | Cópia · clone | 0 | 6 |
-| U01–U05 | Desempacotamento · unpack | 0 | 5 |
-| L01–L11 | Comprimento · length | 8 | 3 |
-| Q01–Q06 | Comprimento ao quadrado · lengthSquared | 0 | 6 |
-| D01–D09 | Distância · distance | 0 | 9 |
-| A01–A06 | Soma · __add | 1 | 5 |
-| S01–S06 | Subtração · __sub | 1 | 5 |
-| G01–G05 | Negação · __unm | 0 | 5 |
-| M01–M08 | Multiplicação · __mul | 2 | 6 |
-| X01–X06 | Erros de multiplicação | 0 | 6 |
-| B01–B12 | Divisão válida · __div | 3 | 9 |
-| E01–E13 | Erros de divisão | 7 | 6 |
-| P01–P10 | Identidade, metatable e preservação dos operandos | 0 | 10 |
-| I01–I04 | Integração com o MEL | 0 | 4 |
-| **Total** | **Vector 2D** | **23** | **94** |
-
 ## 01 · Construtor · Vector.new
 
 Comece por N02. Passe os argumentos exatamente como aparecem, inclusive quando o primeiro for `nil`. Se usar uma tabela de casos, guarde `x` e `y` em campos separados para evitar depender do comprimento de uma lista com lacunas.
@@ -228,25 +191,3 @@ Use a entrada pública `require("mel")` para verificar que quem usa a biblioteca
 - [ ] **I02** · `require("mel").Vector.new(3, 4):length()` → `5` — Chamar um método pelo módulo público.
 - [ ] **I03** · `(V(1, 2) + V(2, 2)):length()` → `5` — Encadear um método após uma soma.
 - [ ] **I04** · `(V(2, 3) + V(1, 1)) * 2 - V(1, 2)` → `(5, 6)` — Combinar operadores sem perder a metatable.
-
-## Decisões de API antes de criar novos testes
-
-Estes pontos ficam fora da contagem. Registre a regra escolhida antes de transformar cada entrada em teste. Exigir validação estrita mudaria o comportamento atual do MEL.
-
-| Entrada para investigar | Comportamento atual | Decisão ou recomendação |
-|---|---|---|
-| `V("banana", true)` | O construtor guarda ambos os valores. | Aceitar somente números e nil. Testar texto, booleano e tabela em cada posição separadamente. |
-| `V(1, 2) + {x = 3, y = 4}` | A soma aceita a tabela e devolve (4, 6). | Decidir se a soma aceita qualquer tabela com x e y numéricos ou exige Vector. Testar os dois lados. |
-| `V(1, 2) - {x = 3, y = 4}` | A subtração aceita a tabela e devolve (-2, -2). | Aplicar a mesma regra da soma e testar as duas ordens. |
-| `V(1, 2):distance({x = 4, y = 6})` | A distância calculada é 5. | Decidir se um ponto com x e y é suficiente ou se precisa ser Vector. |
-| `V(1, 2) + 2, V(1, 2) - nil, V(1, 2):distance({})` | Lua gera erros internos ao acessar campos ou calcular. | Escolher se o MEL deve emitir mensagens próprias. Testar cada operação separadamente. |
-| `V(0/0, math.huge)` | O construtor permite NaN e infinito. | Definir se o módulo aceita números não finitos. Se aceitar NaN, lembrar que ele é diferente de si mesmo. |
-
-## Como encerrar a revisão
-
-1. Execute a suíte pelo `main.lua`. No Mac, abra o terminal na raiz do MEL e execute `/Applications/love.app/Contents/MacOS/love .`.
-2. Confira se cada grupo foi realmente chamado por `VectorTest.test()`. O Runner atual acumula contadores na mesma sessão. Reinicie o processo para obter uma contagem limpa.
-3. Em uma cópia temporária, faça `clone()` devolver o próprio vetor. C04 deve falhar. Restaure a função, rode novamente e confirme que tudo voltou a passar.
-4. Revise as caixas pendentes e anote as decisões da API. O total que aparece no Runner depende de como você agrupar os cenários.
-
-**Escopo** · Este roteiro cobre a API de Vector disponível no commit [cfa4e4b](https://github.com/imwiily/mel/commit/cfa4e4b9fd6832272f0f356cf68d2bb3c8b548cb). Igualdade por valor, representação textual e normalização ficam para quando esses recursos forem implementados.
