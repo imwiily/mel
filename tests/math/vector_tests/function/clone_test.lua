@@ -44,9 +44,9 @@ function VectorCloneTest.test()
             test_clone_same_order(case.v)
         end, true)
     end
-    runner.run("Verification tests to see if clone does not return to itself.", test_self_clone)
-    runner.run("Clone verification tests to see if changing the origin does not change the clone.", test_change_origin)
-    runner.run("Clone verification tests to see if changing the clone does not change the origin.", test_change_copy)
+    runner.run("Verification tests to see if clone does not return to itself.", test_self_clone, true)
+    runner.run("Clone verification tests to see if changing the origin does not change the clone.", test_change_origin, true)
+    runner.run("Clone verification tests to see if changing the clone does not change the origin.", test_change_copy, true)
 end
 
 return VectorCloneTest

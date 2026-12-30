@@ -140,11 +140,11 @@ Preste atenção à ordem. Inverter os operandos inverte o sinal do resultado.
 
 O operador unário recebe um único vetor. Use parênteses na dupla negação porque dois hífens seguidos iniciam um comentário em Lua.
 
-- [ ] **G01** · `-V(3, 4)` → `(-3, -4)` — Inverter os dois sinais.
-- [ ] **G02** · `-V(-2, 7)` → `(2, -7)` — Tratar sinais mistos.
-- [ ] **G03** · `-V()` → `(0, 0)` — Negar o vetor zero.
-- [ ] **G04** · `-V(0, -0.5)` → `(0, 0.5)` — Preservar o eixo nulo.
-- [ ] **G05** · `-(-V(2, -5))` → `(2, -5)` — Recuperar os valores originais.
+- [x] **G01** · `-V(3, 4)` → `(-3, -4)` — Inverter os dois sinais.
+- [x] **G02** · `-V(-2, 7)` → `(2, -7)` — Tratar sinais mistos.
+- [x] **G03** · `-V()` → `(0, 0)` — Negar o vetor zero.
+- [x] **G04** · `-V(0, -0.5)` → `(0, 0.5)` — Preservar o eixo nulo.
+- [x] **G05** · `-(-V(2, -5))` → `(2, -5)` — Recuperar os valores originais.
 
 ## 10 · Multiplicação · __mul
 

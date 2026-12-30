@@ -1,6 +1,7 @@
 ---@class Vector
 ---@field x number
 ---@field y number
+---@operator unm: Vector
 local Vector = {}
 
 Vector.__index = Vector
@@ -61,9 +62,9 @@ function Vector.__sub(v1, v2)
     return Vector.new(x,y)
 end
 
-function Vector.__unm(v1)
-    local x = -v1.x
-    local y = -v1.y
+function Vector.__unm(v)
+    local x = -v.x
+    local y = -v.y
     return Vector.new(x,y)
 end
 

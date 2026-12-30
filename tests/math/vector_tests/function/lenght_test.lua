@@ -43,7 +43,7 @@ function LengthTest.test()
         end,
         true)
     end
-    runner.run("Testing lenght with a fractional result", floating_test)
+    runner.run("Testing lenght with a fractional result", floating_test, true)
 end
 
 return LengthTest

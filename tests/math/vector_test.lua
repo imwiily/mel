@@ -40,6 +40,11 @@ local function test_sub()
     subtraction.test()
 end
 
+local function test_unm()
+    local unm = require("tests.math.vector_tests.arithmetic_operators.vector_negation")
+    unm.test()
+end
+
 local function test_mul()
     local vector = Vector.new(4, 5)
     local number = 3
@@ -87,6 +92,8 @@ function VectorTest.test()
     -- Only Vector - Vector tests
     print("Tests of the mathematics of the vector subtraction system")
     test_sub()
+    print("Tests of mathematic negation of the vector system")
+    test_unm()
     runner.run("Tests of the mathematics of the vector multiply system", test_mul)
     print("Tests of the mathematics of the vector division system")
     test_division()
