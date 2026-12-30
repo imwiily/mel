@@ -44,6 +44,8 @@ local function mul_preservation_with_same_value()
     local a = Vector.new(6, -8)
     local b = 1 * a
     local a_is_b = rawequal(a, b)
+    same_vector(a, 6, -8, vector_preservation)
+    same_vector(b, 6, -8, vector_preservation)
     assert(not a_is_b, "Vector multiplication returns the same memory address. \n  Vector 1 Address: ".. tostring(a) .. "\n  Vector 2 address: " .. tostring(b))
 end
 
@@ -58,6 +60,8 @@ local function div_preservation_with_same_value()
     local a = Vector.new(6, -8)
     local b = a / 1
     local a_is_b = rawequal(a, b)
+    same_vector(a, 6, -8, vector_preservation)
+    same_vector(b, 6, -8, vector_preservation)
     assert(not a_is_b, "Vector division returns the same memory address. \n  Vector 1 Address: ".. tostring(a) .. "\n  Vector 2 address: " .. tostring(b))
 end
 
@@ -65,7 +69,7 @@ local function div_preservation()
     local a = Vector.new(6, -8)
     local b = 24 / a
     same_vector(a, 6, -8, vector_preservation)
-    same_vector(b, 4, -3, "The vectores multiplication account are incorrect!")
+    same_vector(b, 4, -3, "The vectores division account are incorrect!")
 end
 
 local function vector_plus_vector_preservation()
