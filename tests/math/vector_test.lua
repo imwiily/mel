@@ -84,7 +84,9 @@ function VectorTest.test()
     -- Only Vector + Vector tests
     print("Tests of the mathematics of the vector addition system")
     test_add()
-    runner.run("Tests of the mathematics of the vector subtraction system", test_sub)
+    -- Only Vector - Vector tests
+    print("Tests of the mathematics of the vector subtraction system")
+    test_sub()
     runner.run("Tests of the mathematics of the vector multiply system", test_mul)
     print("Tests of the mathematics of the vector division system")
     test_division()
