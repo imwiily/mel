@@ -163,12 +163,12 @@ M01 e M02 compartilham uma chamada do Runner. Separá-los facilita saber qual or
 
 Para cada erro, verifique se a operação falhou e se a mensagem contém o trecho indicado. Em X06, a string está à esquerda e o primeiro argumento falha na validação de vetor.
 
-- [ ] **X01** · `V(1, 2) * "2"` → Erro com `not a number` — Rejeitar texto mesmo quando parece um número.
-- [ ] **X02** · `V(1, 2) * true` → Erro com `not a number` — Rejeitar booleano.
-- [ ] **X03** · `V(1, 2) * nil` → Erro com `not a number` — Rejeitar valor ausente.
-- [ ] **X04** · `V(1, 2) * {}` → Erro com `not a number` — Rejeitar tabela comum.
-- [ ] **X05** · `V(1, 2) * V(3, 4)` → Erro com `not a number` — Rejeitar um segundo vetor como escalar.
-- [ ] **X06** · `"abc" * V(1, 2)` → Erro com `not a vector` — Verificar o caminho de erro com operando inválido à esquerda.
+- [x] **X01** · `V(1, 2) * "2"` → Erro com `not a number` — Rejeitar texto mesmo quando parece um número.
+- [x] **X02** · `V(1, 2) * true` → Erro com `not a number` — Rejeitar booleano.
+- [x] **X03** · `V(1, 2) * nil` → Erro com `not a number` — Rejeitar valor ausente.
+- [x] **X04** · `V(1, 2) * {}` → Erro com `not a number` — Rejeitar tabela comum.
+- [x] **X05** · `V(1, 2) * V(3, 4)` → Erro com `not a number` — Rejeitar um segundo vetor como escalar.
+- [x] **X06** · `"abc" * V(1, 2)` → Erro com `not a vector` — Verificar o caminho de erro com operando inválido à esquerda.
 
 ## 12 · Divisão válida · __div
 

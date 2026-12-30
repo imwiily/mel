@@ -16,6 +16,7 @@ local function test_clone()
     local clone = require("tests.math.vector_tests.function.clone_test")
     clone.test()
 end
+
 local function test_unpack()
     local unpack = require("tests.math.vector_tests.function.unpack_test")
     unpack.test()
@@ -50,6 +51,11 @@ local function test_mul()
     multiply.test()
 end
 
+local function test_mul_errors()
+    local multiply_error = require("tests.math.vector_tests.arithmetic_operators.multiply_errors")
+    multiply_error.test()
+end
+
 local function test_division()
     local test_division = require("tests.math.vector_tests.arithmetic_operators.division")
     test_division.test()
@@ -80,6 +86,8 @@ function VectorTest.test()
     test_unm()
     print("Tests of the mathematics of the vector multiply system")
     test_mul()
+    print("Tests of the multiply error in vector system")
+    test_mul_errors()
     print("Tests of the mathematics of the vector division system")
     test_division()
     runner.status()

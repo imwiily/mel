@@ -74,7 +74,7 @@ function Vector.__mul(vector, scalar)
         error("The argument sent is not a vector", 2)
     end
     if type(scalar) ~= "number" then
-        error("the argument sent is not a number", 2)
+        error("The argument sent is not a number", 2)
     end
 
     local x = vector.x * scalar
