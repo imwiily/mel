@@ -187,7 +187,7 @@ Em cada caso, recrie `a = V(6, -8)` e `b = V(2, 4)`. Confira os valores indicado
 
 Use a entrada pública `require("mel")` para verificar que quem usa a biblioteca consegue acessar exatamente o módulo testado.
 
-- [ ] **I01** · `require("mel").Vector` → `Mesmo módulo de mel.math.vector` — Comparar a referência pública com a importação direta.
-- [ ] **I02** · `require("mel").Vector.new(3, 4):length()` → `5` — Chamar um método pelo módulo público.
-- [ ] **I03** · `(V(1, 2) + V(2, 2)):length()` → `5` — Encadear um método após uma soma.
-- [ ] **I04** · `(V(2, 3) + V(1, 1)) * 2 - V(1, 2)` → `(5, 6)` — Combinar operadores sem perder a metatable.
+- [x] **I01** · `require("mel").Vector` → `Mesmo módulo de mel.math.vector` — Comparar a referência pública com a importação direta.
+- [x] **I02** · `require("mel").Vector.new(3, 4):length()` → `5` — Chamar um método pelo módulo público.
+- [x] **I03** · `(V(1, 2) + V(2, 2)):length()` → `5` — Encadear um método após uma soma.
+- [x] **I04** · `(V(2, 3) + V(1, 1)) * 2 - V(1, 2)` → `(5, 6)` — Combinar operadores sem perder a metatable.
