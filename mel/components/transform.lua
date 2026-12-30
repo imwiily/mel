@@ -1,11 +1,16 @@
 ---@class Transform
 local Transform = {}
 
+local function isVector(vector) return (getmetatable(vector) == require("mel").Vector) end
 local function verify(argument, number, need_be)
     if argument == nil then return end
-    if type(argument) ~= "number" and (getmetatable(argument) ~= require("mel").Vector) then
+    if type(argument) ~= "number" and not isVector(argument) then
         error("Invalid Transform construction argument#" .. number .. ": argument number #" .. number .. " need be a " .. need_be .. "! Recieved argument: " .. type(argument))
     end
+    if number == 1 and need_be == "vector" and isVector(argument) then return end
+    if number == 2 and need_be == "number" and type(argument) == "number" then return end
+    if number == 3 and need_be == "vector" and isVector(argument) then return end
+    error("Invalid type in Transform constructor: Expected: "..need_be.. " Used type: "..type(argument))
 end
 
 local function scale_corrector(vector)
@@ -31,6 +36,7 @@ local function rotatio_corrector(number)
     else rot = number end
     return rot
 end
+
 function Transform.new(position, number, scale)
     verify(position, 1, "vector")
     verify(number, 2, "number")
