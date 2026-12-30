@@ -1,46 +1,28 @@
 # Mel
 
-A modular game development library written in Lua for [LÖVE](https://love2d.org/).
+A small, modular game library for [LÖVE](https://love2d.org/), written in pure Lua.
 
-Mel provides reusable components and utilities designed to simplify game development while keeping developers in control of their code, architecture, and game loop.
+Mel gives you building blocks and stays out of the way: you keep control of `love.load`, `love.update`, `love.draw`, and the structure of your game.
 
-The project focuses on simplicity, modularity, readability, and flexibility.
+> **Early development (`0.1.0-dev`).** Mel currently provides 2D vectors. The API may change between versions.
 
-> **Development status:** Early development (`0.1.0-dev`). The public API is subject to change.
+```lua
+local position = Vector.new(100, 100)
+local velocity = Vector.new(150, 0)
 
-## Philosophy
+position = position + velocity * dt
+```
 
-Mel is built around a few fundamental principles:
+## Contents
 
-- **Modularity** — Use only the components your project needs.
-- **Simplicity** — Keep the API intuitive and predictable.
-- **Flexibility** — Allow developers to organize their projects freely.
-- **Transparency** — Keep internal behavior understandable and accessible.
-- **Reliability** — Maintain automated tests for implemented features.
-- **Independence** — Avoid unnecessary external dependencies.
-
-Mel does not take ownership of the LÖVE callbacks or impose a specific game architecture.
-
-## Features
-
-### Mathematics
-
-- Two-dimensional vectors
-- Vector arithmetic
-- Scalar multiplication and division
-- Vector length and squared length
-- Distance calculation
-- Vector cloning
-- Component unpacking
-- Operator overloading
-
-### Development
-
-- Modular architecture
-- Lua Language Server annotations
-- Automated testing
-- Custom test runner
-- Error handling for supported operations
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Vector](#vector)
+- [Running the tests](#running-the-tests)
+- [Project structure](#project-structure)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Installation
 
@@ -50,42 +32,50 @@ Clone the repository:
 git clone https://github.com/imwiily/mel.git
 ```
 
-Copy the `mel` directory into your LÖVE project.
+Then copy the **inner** `mel/` folder, the one that contains `init.lua`, into your game:
 
 ```text
 your-game/
-├── mel/
-│   ├── init.lua
-│   └── math/
-│       └── vector.lua
-└── main.lua
+├── main.lua
+└── mel/
+    ├── init.lua
+    └── math/
+        └── vector.lua
 ```
 
-Import the library:
-
-```lua
-local mel = require("mel")
-```
-
-You can also import individual modules directly:
-
-```lua
-local Vector = require("mel.math.vector")
-```
-
-## Quick Start
-
-The following example demonstrates how to use Mel vectors to move an object across the screen.
+Load the whole library, or only the module you need:
 
 ```lua
 local mel = require("mel")
 local Vector = mel.Vector
 
-local position = Vector.new(100, 100)
-local velocity = Vector.new(150, 0)
+-- or
+local Vector = require("mel.math.vector")
+```
+
+Mel has no external dependencies.
+
+## Quick start
+
+A circle that follows the mouse at a constant speed. Save it as `main.lua`:
+
+```lua
+local mel = require("mel")
+local Vector = mel.Vector
+
+local SPEED = 200 -- pixels per second
+local position = Vector.new(400, 300)
 
 function love.update(dt)
-    position = position + velocity * dt
+    local target = Vector.new(love.mouse.getPosition())
+    local path = target - position
+    local distance = path:length()
+
+    if distance > 0 then
+        -- never step past the target
+        local step = math.min(SPEED * dt, distance)
+        position = position + path / distance * step
+    end
 end
 
 function love.draw()
@@ -93,301 +83,179 @@ function love.draw()
 end
 ```
 
-## API Reference
+## Vector
 
-### Vector
+A 2D vector with two numeric fields, `x` and `y`.
 
-The `Vector` module represents a two-dimensional mathematical vector with `x` and `y` components.
+### Creating
 
-```lua
-local Vector = require("mel.math.vector")
-```
-
-### Constructor
-
-#### `Vector.new(x, y)`
-
-Creates a new vector.
-
-| Parameter | Type | Default | Description |
-|-----------|--------|---------|-------------|
-| `x` | number | `0` | Horizontal component |
-| `y` | number | `0` | Vertical component |
-
-**Returns:** `Vector`
+`Vector.new(x, y)` returns a new vector. Missing or `nil` arguments become `0`.
 
 ```lua
-local a = Vector.new(10, 20)
-local b = Vector.new(5)
-local c = Vector.new()
+Vector.new(10, 20) -- (10, 20)
+Vector.new(5)      -- (5, 0)
+Vector.new()       -- (0, 0)
 ```
-
-### Properties
-
-| Property | Type | Description |
-|----------|--------|-------------|
-| `x` | number | Horizontal component |
-| `y` | number | Vertical component |
 
 ### Methods
 
-| Method | Return type | Description |
-|--------|-------------|-------------|
-| `v:length()` | number | Returns the magnitude of the vector |
-| `v:lengthSquared()` | number | Returns the squared magnitude |
-| `v:distance(other)` | number | Returns the Euclidean distance between two vectors |
-| `v:clone()` | Vector | Creates an independent copy of the vector |
-| `v:unpack()` | number, number | Returns both components individually |
-
-#### `Vector:length()`
-
-Calculates the magnitude of the vector.
+| Method | Returns | Description |
+| --- | --- | --- |
+| `v:length()` | `number` | Length of the vector |
+| `v:lengthSquared()` | `number` | Length squared; avoids a square root |
+| `v:distance(other)` | `number` | Distance between two vectors |
+| `v:clone()` | `Vector` | Independent copy |
+| `v:unpack()` | `number, number` | `x` and `y` as separate values |
 
 ```lua
-local v = Vector.new(3, 4)
+local a = Vector.new(3, 4)
+local b = Vector.new(6, 8)
 
-print(v:length()) -- 5
+a:length()        -- 5
+a:lengthSquared() -- 25
+a:distance(b)     -- 5
+
+local copy = a:clone()
+copy.x = 99       -- a.x is still 3
+
+local x, y = a:unpack() -- 3, 4
 ```
 
-#### `Vector:lengthSquared()`
-
-Calculates the squared magnitude without performing a square root.
-
-Useful for comparing distances and magnitudes.
+To compare lengths, prefer `lengthSquared()`:
 
 ```lua
-local v = Vector.new(3, 4)
-
-print(v:lengthSquared()) -- 25
+if velocity:lengthSquared() > MAX_SPEED * MAX_SPEED then
+    -- too fast
+end
 ```
 
-#### `Vector:distance(other)`
+### Operators
 
-Calculates the Euclidean distance between two vectors.
+With `a = Vector.new(10, 20)` and `b = Vector.new(5, 10)`:
 
-```lua
-local a = Vector.new(0, 0)
-local b = Vector.new(3, 4)
+| Expression | Result | Operation |
+| --- | --- | --- |
+| `a + b` | `(15, 30)` | Addition |
+| `a - b` | `(5, 10)` | Subtraction |
+| `-a` | `(-10, -20)` | Negation |
+| `a * 2` or `2 * a` | `(20, 40)` | Scaling |
+| `a / 2` | `(5, 10)` | Division by a number |
+| `2 / a` | `(0.2, 0.1)` | Number divided by each component |
 
-print(a:distance(b)) -- 5
-```
+Every operator returns a new vector and leaves its operands unchanged.
 
-#### `Vector:clone()`
+`==` still compares references, not values: two vectors with the same `x` and `y` are not equal. Value equality is on the [roadmap](#roadmap).
 
-Creates an independent copy of a vector.
+### Errors
 
-```lua
-local original = Vector.new(10, 20)
-local copy = original:clone()
+Multiplication and division check their operands and raise an error when they are invalid:
 
-copy.x = 50
+| Expression | Why it fails |
+| --- | --- |
+| `v * "2"`, `v / "2"` | Strings are never converted to numbers |
+| `v * nil`, `v / nil` | Missing operand |
+| `v * v`, `v / v` | Vectors can only be scaled by a number |
+| `v / 0` | Division by zero |
+| `2 / Vector.new(0, 5)` | One component is zero |
 
-print(original.x) -- 10
-print(copy.x)     -- 50
-```
+Dividing by zero is an error on purpose. Plain Lua would return `inf`, which can send an object off the screen with no warning.
 
-#### `Vector:unpack()`
+`Vector.new`, `+`, `-` and `distance` do not validate their arguments yet.
 
-Returns the individual components of a vector.
+## Running the tests
 
-```lua
-local v = Vector.new(10, 20)
-
-local x, y = v:unpack()
-
-print(x, y) -- 10 20
-```
-
-### Arithmetic Operators
-
-Mel supports arithmetic operations through Lua metamethods.
-
-All supported arithmetic operations return a new vector and preserve the original operands.
-
-| Operator | Operation | Example |
-|----------|-----------|---------|
-| `+` | Vector addition | `a + b` |
-| `-` | Vector subtraction | `a - b` |
-| `-` | Vector negation | `-a` |
-| `*` | Scalar multiplication | `a * 2` |
-| `*` | Reverse scalar multiplication | `2 * a` |
-| `/` | Scalar division | `a / 2` |
-| `/` | Component-wise division of a scalar by a vector | `2 / a` |
-
-```lua
-local a = Vector.new(10, 20)
-local b = Vector.new(5, 10)
-
-local addition       = a + b  -- (15, 30)
-local subtraction    = a - b  -- (5, 10)
-local negation       = -a     -- (-10, -20)
-local multiplication = a * 2  -- (20, 40)
-local division       = a / 2  -- (5, 10)
-local reverse        = 2 / a  -- (0.2, 0.1)
-```
-
-### Error Handling
-
-Mel raises errors when supported multiplication and division operations receive invalid operands.
-
-Division by zero is prohibited.
-
-```lua
-local v = Vector.new(10, 20)
-
-local result = v / 0 -- Error
-```
-
-Reverse division also requires both vector components to be nonzero.
-
-```lua
-local v = Vector.new(0, 20)
-
-local result = 2 / v -- Error
-```
-
-## Project Structure
-
-```text
-mel/
-├── mel/
-│   ├── init.lua
-│   └── math/
-│       └── vector.lua
-├── tests/
-│   ├── runner.lua
-│   └── math/
-│       ├── vector_test.lua
-│       └── vector_tests/
-│           ├── function/
-│           └── arithmetic_operators/
-└── main.lua
-```
-
-| Directory | Responsibility |
-|-----------|----------------|
-| `mel/` | Library source code |
-| `mel/math/` | Mathematical modules and utilities |
-| `tests/` | Automated testing infrastructure |
-| `tests/math/` | Mathematical module tests |
-
-## Testing
-
-Mel includes a custom test runner built with Lua.
-
-The testing system uses `assert` and `pcall` to execute individual tests, capture failures, and generate execution summaries.
-
-### Running Tests
-
-From the repository root, execute:
+This repository is itself a LÖVE project that runs the test suite. From its root:
 
 ```bash
 love .
 ```
 
-On macOS, if LÖVE is installed in the Applications directory:
+On macOS, if `love` is not on your `PATH`:
 
 ```bash
 /Applications/love.app/Contents/MacOS/love .
 ```
 
-### Test Coverage
+Results are printed to the terminal, followed by a summary with the total, passed and failed counts. A failing test does not stop the others.
 
-The current test suite includes:
+### Adding a test
 
-- Vector construction
-- Default values
-- Vector length
-- Squared length
-- Distance calculation
-- Cloning and reference independence
-- Component unpacking
-- Addition
-- Subtraction
-- Negation
-- Multiplication
-- Division
-- Invalid arithmetic operands
-- Division by zero
+Tests are plain functions that use `assert`. Pass them to the runner:
 
-New features should include corresponding tests whenever applicable.
+```lua
+local Vector = require("mel.math.vector")
+local runner = require("tests.runner")
+
+runner.run("length of (3, 4)", function()
+    local length = Vector.new(3, 4):length()
+    assert(length == 5, "expected 5, received " .. tostring(length))
+end)
+```
+
+Write expected values by hand instead of repeating the formula, and make sure you have seen the test fail at least once. The planned test cases are listed in [MEL-tests-guide.md](MEL-tests-guide.md).
+
+## Project structure
+
+```text
+mel/                    repository root
+├── main.lua            runs the test suite
+├── mel/                the library: copy this folder into your game
+│   ├── init.lua
+│   └── math/
+│       └── vector.lua
+└── tests/
+    ├── runner.lua
+    └── math/
+        ├── vector_test.lua
+        └── vector_tests/
+            ├── arithmetic_operators/
+            └── function/
+```
 
 ## Roadmap
 
-The following roadmap represents the intended direction of the project. Features and priorities may change during development.
+**Done**
 
-### Phase 1 — Core Mathematics
+- [x] Vector construction, arithmetic, length, distance, cloning and unpacking
+- [x] Test runner
 
-- [x] Vector construction
-- [x] Vector arithmetic
-- [x] Length and squared length
-- [x] Distance calculation
-- [x] Vector cloning
-- [x] Component unpacking
-- [x] Automated testing infrastructure
-- [ ] Vector equality
-- [ ] String representation
-- [ ] Vector normalization
-- [ ] Dot product
-- [ ] Angle calculation
-- [ ] Vector rotation
+**Next: core math**
+
+- [ ] Equality by value (`==`) and text output (`print(v)`)
+- [ ] Normalization and dot product
+- [ ] Angles and rotation
 - [ ] Linear interpolation
-- [ ] Transformations
-- [ ] Additional mathematical utilities
 
-### Phase 2 — Foundation
+**Later**
 
-- [ ] Color utilities
-- [ ] Timers
-- [ ] Event system
-- [ ] Input management
-- [ ] Resource management
-- [ ] State management
+- **Foundation:** timers, events, input, resources, game states
+- **Graphics:** camera, sprites, animation
+- **Gameplay:** collisions, entities, scenes, tilemaps
 
-### Phase 3 — Graphics
-
-- [ ] Camera system
-- [ ] Sprite management
-- [ ] Animation system
-- [ ] Sprite sheets
-- [ ] Rendering utilities
-
-### Phase 4 — Game Development
-
-- [ ] Collision detection
-- [ ] Entity management
-- [ ] Scene management
-- [ ] Tilemap support
-- [ ] User interface components
-
-### Phase 5 — Stability
-
-- [ ] Performance benchmarking
-- [ ] Memory optimization
-- [ ] Extended test coverage
-- [ ] Complete API documentation
-- [ ] Example projects
-- [ ] Stable public API
+Order and scope may change as the project grows.
 
 ## Contributing
 
-Mel is currently in early development.
+Bug reports and suggestions are welcome in [Issues](https://github.com/imwiily/mel/issues). For code changes, please include tests and keep Mel free of external dependencies.
 
-Bug reports, feature suggestions, and discussions are welcome through [GitHub Issues](https://github.com/imwiily/mel/issues).
+### Generative AI
 
-Contributions should prioritize:
+Code in Mel is written by people. This includes the library, the tests, and any other file used in programming.
 
-- Clear and readable Lua code
-- Consistent naming conventions
-- Minimal external dependencies
-- Appropriate type annotations
-- Automated tests
-- Backward compatibility whenever possible
+| Use of generative AI | Accepted |
+| --- | --- |
+| Writing code or tests for Mel | No |
+| Research, studying and learning | Yes |
+| Writing documents not used in programming, such as this README | Yes |
 
-## Author
+Please submit only code you wrote yourself and can explain.
 
-Developed by [imwiily](https://github.com/imwiily).
+This policy covers contributions to this repository. It does not add any condition to the license.
+
+## License
+
+Mel is released under the [MIT License](LICENSE).
 
 ---
 
-Made with Lua and LÖVE.
+Made by [imwiily](https://github.com/imwiily) with Lua and LÖVE.
