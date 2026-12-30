@@ -152,12 +152,12 @@ M01 e M02 compartilham uma chamada do Runner. Separá-los facilita saber qual or
 
 - [x] **M01** · `V(4, 5) * 3` → `(12, 15)` — Escalar à direita.
 - [x] **M02** · `3 * V(4, 5)` → `(12, 15)` — Escalar à esquerda.
-- [ ] **M03** · `V(-2, 4) * 0` → `(0, 0)` — Zerar os componentes.
-- [ ] **M04** · `0 * V(3, -6)` → `(0, 0)` — Zero à esquerda.
-- [ ] **M05** · `V(-3, 7) * 1` → `(-3, 7)` — Preservar os valores.
-- [ ] **M06** · `V(3, -4) * -2` → `(-6, 8)` — Inverter sinais e aplicar escala.
-- [ ] **M07** · `0.5 * V(-3, 5)` → `(-1.5, 2.5)` — Escalar fracionário à esquerda.
-- [ ] **M08** · `V() * 10` → `(0, 0)` — Escalar o vetor zero.
+- [x] **M03** · `V(-2, 4) * 0` → `(0, 0)` — Zerar os componentes.
+- [x] **M04** · `0 * V(3, -6)` → `(0, 0)` — Zero à esquerda.
+- [x] **M05** · `V(-3, 7) * 1` → `(-3, 7)` — Preservar os valores.
+- [x] **M06** · `V(3, -4) * -2` → `(-6, 8)` — Inverter sinais e aplicar escala.
+- [x] **M07** · `0.5 * V(-3, 5)` → `(-1.5, 2.5)` — Escalar fracionário à esquerda.
+- [x] **M08** · `V() * 10` → `(0, 0)` — Escalar o vetor zero.
 
 ## 11 · Erros de multiplicação
 

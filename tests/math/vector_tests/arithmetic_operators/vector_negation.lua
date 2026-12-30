@@ -38,7 +38,7 @@ function VectorNegation.test()
             true
         )
     end
-    runner.run("Denial tests attempting to reverse a negative vector. Literally: -(-Vector(2, -5))", test_recovery_value)
+    runner.run("Denial tests attempting to reverse a negative vector. Literally: -(-Vector(2, -5))", test_recovery_value, true)
 end
 
 return VectorNegation

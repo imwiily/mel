@@ -46,24 +46,8 @@ local function test_unm()
 end
 
 local function test_mul()
-    local vector = Vector.new(4, 5)
-    local number = 3
-
-    local expected_vector_x = 12
-    local expected_vector_y = 15
-
-    local vector_mul = vector * number
-    local vector_mul_inverse = number * vector
-    -- normal
-    local x_and_y_multiply_correct = vector_mul.x == expected_vector_x and vector_mul.y == expected_vector_y
-    assert(x_and_y_multiply_correct, "Vector multiply function is not working correctly!" ..
-    " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y ..
-    " Returned x = " .. tostring(vector_mul.x) .. ", y = " .. tostring(vector_mul.y))
-    -- inverse
-    local x_and_y_multiply_correct_inverse = vector_mul_inverse.x == expected_vector_x and vector_mul_inverse.y == expected_vector_y
-    assert(x_and_y_multiply_correct_inverse, "Vector multiply inverted function is not working correctly!" ..
-    " Expected: x = " .. expected_vector_x .. ", y = " .. expected_vector_y ..
-    " Returned x = " .. tostring(vector_mul_inverse.x) .. ", y = " .. tostring(vector_mul_inverse.y))
+    local multiply = require("tests.math.vector_tests.arithmetic_operators.vector_multiply")
+    multiply.test()
 end
 
 local function test_division()
@@ -94,7 +78,8 @@ function VectorTest.test()
     test_sub()
     print("Tests of mathematic negation of the vector system")
     test_unm()
-    runner.run("Tests of the mathematics of the vector multiply system", test_mul)
+    print("Tests of the mathematics of the vector multiply system")
+    test_mul()
     print("Tests of the mathematics of the vector division system")
     test_division()
     runner.status()
