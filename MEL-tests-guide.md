@@ -177,15 +177,15 @@ B01 a B03 estão agrupados na suíte. A ordem importa. Em B04, zero é o numerad
 - [x] **B01** · `V(10, 20) / 2` → `(5, 10)` — Divisão direta.
 - [x] **B02** · `2 / V(10, 20)` → `(0.2, 0.1)` — Divisão inversa componente a componente.
 - [x] **B03** · `V(0, 20) / 10` → `(0, 2)` — X nulo no numerador.
-- [ ] **B04** · `0 / V(10, 20)` → `(0, 0)` — Aceitar escalar zero no numerador.
-- [ ] **B05** · `V(10, 0) / 2` → `(5, 0)` — Y nulo no numerador.
-- [ ] **B06** · `V() / 3` → `(0, 0)` — Ambos os componentes do numerador nulos.
-- [ ] **B07** · `V(10, -20) / -2` → `(-5, 10)` — Divisor negativo.
-- [ ] **B08** · `V(3, -5) / 0.5` → `(6, -10)` — Divisor fracionário.
-- [ ] **B09** · `V(3, -5) / 1` → `(3, -5)` — Divisor unitário.
-- [ ] **B10** · `12 / V(-3, 4)` → `(-4, 3)` — Componente negativo no denominador.
-- [ ] **B11** · `-6 / V(2, -3)` → `(-3, 2)` — Escalar negativo à esquerda.
-- [ ] **B12** · `V(1, 2) / 3` → `≈ (0.33333333333, 0.66666666667)` — Dízimas nos dois componentes.
+- [x] **B04** · `0 / V(10, 20)` → `(0, 0)` — Aceitar escalar zero no numerador.
+- [x] **B05** · `V(10, 0) / 2` → `(5, 0)` — Y nulo no numerador.
+- [x] **B06** · `V() / 3` → `(0, 0)` — Ambos os componentes do numerador nulos.
+- [x] **B07** · `V(10, -20) / -2` → `(-5, 10)` — Divisor negativo.
+- [x] **B08** · `V(3, -5) / 0.5` → `(6, -10)` — Divisor fracionário.
+- [x] **B09** · `V(3, -5) / 1` → `(3, -5)` — Divisor unitário.
+- [x] **B10** · `12 / V(-3, 4)` → `(-4, 3)` — Componente negativo no denominador.
+- [x] **B11** · `-6 / V(2, -3)` → `(-3, 2)` — Escalar negativo à esquerda.
+- [x] **B12** · `V(1, 2) / 3` → `≈ (0.33333333333, 0.66666666667)` — Dízimas nos dois componentes.
 
 ## 13 · Erros de divisão
 
