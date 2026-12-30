@@ -1,0 +1,35 @@
+local VectorDivisionErrors = {}
+local Vector = require("mel.math.vector")
+
+local randomTable = {}
+local vector = Vector.new(10,20)
+local vector_x_zero = Vector.new(0, 20)
+local vector_y_zero = Vector.new(10, 0)
+local tests = {
+    { name = "Testing using string as second argument", left = vector, right = "text", message = "Invalid argument" },
+    { name = "Testing using boolean as second argument", left = vector, right = true, message = "Invalid argument" },
+    { name = "Testing using table or another vector as second argument", left = vector, right = randomTable, message = "Invalid argument" },
+    { name = "Testing trying to divide a vector by 0", left = vector, right = 0, message = "Can't divide a number by 0" },
+    { name = "Testing dividing a zero vector.x by scalar ~= 0", left = 10, right = vector_x_zero, message = "Can't divide a scalar by vector zero" },
+    { name = "Testing dividing a zero vector.y by scalar ~= 0", left = 10, right = vector_y_zero, message = "Can't divide a scalar by vector zero" },
+    { name = "Testing dividing a vector by nil", left = vector, right = nil, message = "Invalid argument" }
+}
+
+local function divide(left, number) return left / number end
+
+local function test_div_by_zero(name, left, right, error)
+    local ok, message = pcall(divide, left, right)
+    assert(not ok, "Error in division by zero! " .. "Expected error: " .. error .. " | Actual error: " .. tostring(message))
+    assert(string.find(message, error, 1, true), "unexpected error: " .. tostring(message))
+end
+
+local runner = require("tests.runner")
+function VectorDivisionErrors.test()
+    for _, case in ipairs(tests) do
+        runner.run(case.name, function ()
+            test_div_by_zero(case.name, case.left, case.right, tostring(case.message))
+        end, true)
+    end
+end
+
+return VectorDivisionErrors

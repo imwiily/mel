@@ -61,6 +61,11 @@ local function test_division()
     test_division.test()
 end
 
+local function test_division_errors()
+    local test_division_error = require("tests.math.vector_tests.arithmetic_operators.division_erros")
+    test_division_error.test()
+end
+
 local runner = require("tests.runner")
 
 function VectorTest.test()
@@ -90,6 +95,8 @@ function VectorTest.test()
     test_mul_errors()
     print("Tests of the mathematics of the vector division system")
     test_division()
+    print("Tests of the division error in vector system")
+    test_division_errors()
     runner.status()
 end
 
