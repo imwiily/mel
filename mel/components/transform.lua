@@ -1,6 +1,10 @@
 ---@class Transform
+---@field position Vector
+---@field rotation number
+---@field scale Vector
 local Transform = {}
 
+-- Transform creation
 local function isVector(vector) return (getmetatable(vector) == require("mel").Vector) end
 local function verify(argument, number, need_be)
     if argument == nil then return end
@@ -12,7 +16,6 @@ local function verify(argument, number, need_be)
     if number == 3 and need_be == "vector" and isVector(argument) then return end
     error("Invalid type in Transform constructor: Expected: "..need_be.. " Used type: "..type(argument))
 end
-
 local function scale_corrector(vector)
     local x, y
     if vector == nil or vector.x == 0 then x = 1
@@ -21,7 +24,6 @@ local function scale_corrector(vector)
     else y = vector.y end
     return require("mel").Vector.new(x,y)
 end
-
 local function position_corrector(vector)
     local x, y
     if vector == nil then x =  0
@@ -36,7 +38,6 @@ local function rotatio_corrector(number)
     else rot = number end
     return rot
 end
-
 function Transform.new(position, number, scale)
     verify(position, 1, "vector")
     verify(number, 2, "number")
@@ -51,6 +52,11 @@ function Transform.new(position, number, scale)
     }
     setmetatable(transform, Transform)
     return transform
+end
+
+-- Transform cloning
+function Transform:clone()
+    return Transform.new(self.position, self.rotation, self.scale)
 end
 
 return Transform
