@@ -1,7 +1,7 @@
 local TilemapRenderer = {}
 
 ---@param map table Tiled map file
----@param sprites SpriteSheet Sliced tilemap spritesheet
+---@param sprites SpriteSheet SpriteSheet of the MEL. WARNING: The SpriteSheet cannot have been made with the option skip_empty: true!
 function TilemapRenderer.draw(map, sprites)
     for _, layer in ipairs(map.layers) do
         if layer.type == "tilelayer" and layer.visible then
