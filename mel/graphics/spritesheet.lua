@@ -1,4 +1,6 @@
 ---@class SpriteSheet
+---@field image love.Image
+---@field sprites love.Quad[]
 local SpriteSheet = {}
 
 SpriteSheet.__index = SpriteSheet
@@ -16,9 +18,10 @@ local function quad_is_empty(data, quad)
     return true
 end
 
----@param image_path string.buffer Love image with filter aplied
+---@param image_path string Love image with filter aplied
 ---@param tile_width number
 ---@param tile_height number
+---@param skip_empty? boolean
 ---@return SpriteSheet
 function SpriteSheet.Slice(image_path, tile_width, tile_height, skip_empty)
     local data = love.image.newImageData(image_path)
@@ -37,13 +40,14 @@ function SpriteSheet.Slice(image_path, tile_width, tile_height, skip_empty)
             x, y,
             tile_width, tile_height,
             image_width, image_height)
-            if skip_empty then
-                table.insert(quads, quad)
-            else
+            if skip_empty or skip_empty == nil then
                 local is_empty = quad_is_empty(data, quad)
                 if not is_empty then
                     table.insert(quads, quad)
                 end
+            else
+                table.insert(quads, quad)
+
             end
 
         end
