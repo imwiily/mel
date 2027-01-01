@@ -20,9 +20,9 @@ local function verify(argument, number, need_be)
 end
 local function scale_corrector(vector)
     local x, y
-    if vector == nil then x = 1
+    if vector == nil or vector.x == 0 then x = 1
     else x = vector.x end
-    if vector == nil then y = 1
+    if vector == nil or vector.y == 0 then y = 1
     else y = vector.y end
     return require("mel").Vector.new(x,y)
 end

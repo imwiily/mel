@@ -29,7 +29,7 @@ local function test_when_use_invalid_args()
     for _, case in ipairs(invalid_argument_suites) do
         runner.run(case.name, function ()
             reject_invalid_args(case.a1, case.a2, case.a3)
-        end)
+        end, true)
     end
 end
 
@@ -47,11 +47,11 @@ local function test_when_create_without_param_suite()
     local scl_same = transform.scale.x == expected_scale.x and transform.scale.y == expected_scale.y
     assertion.expected_vector_values(pos_same, "Transform.position", expected_pos.x, expected_pos.y, transform.position.x, transform.position.y)
     assertion.expected_one_value(rot_same, "Transform.scale", expected_rotation, transform.rotation)
-    assertion.expected_vector_values(scl_same, "Transform.scale", expected_scale.x, expected_scale.y, transform.scale.x, transform.scale.y)
+    assertion.expected_vector_values(scl_same, "Transform.rotation", expected_scale.x, expected_scale.y, transform.scale.x, transform.scale.y)
 end
 
 local function test_when_create_without_param()
-    runner.run("Creating a transform without parameters", test_when_create_without_param_suite)
+    runner.run("Creating a transform without parameters", test_when_create_without_param_suite, true)
 end
 
 --#endregion
@@ -110,9 +110,9 @@ local function test_with_standard_parameters()
     for _, case in ipairs(standard_values_suite) do
         runner.run("Creation with standard values: "..case.name, function ()
             standard_build(case.pos, case.rot, case.scale)
-        end)
+        end, true)
     end
-    runner.run("Verify the metatable of Transform", returned_type)
+    runner.run("Verify the metatable of Transform", returned_type, true)
 end
 
 --#endregion
