@@ -40,7 +40,7 @@ function SpriteSheet.Slice(image_path, tile_width, tile_height, skip_empty)
             x, y,
             tile_width, tile_height,
             image_width, image_height)
-            if skip_empty or skip_empty == nil then
+            if skip_empty then
                 local is_empty = quad_is_empty(data, quad)
                 if not is_empty then
                     table.insert(quads, quad)
