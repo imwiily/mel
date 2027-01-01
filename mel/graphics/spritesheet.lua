@@ -5,20 +5,22 @@ SpriteSheet.__index = SpriteSheet
 
 local function quad_is_empty(data, quad)
     local x, y, width, height = quad:getViewport()
-    for x = 0, x + height - 1, 1 do
-        for y = 0, y + width - 1, 1 do
+    local x_size = x + width
+    local y_size = y + height
+    for x = x, x_size - 1, 1 do
+        for y = y, y_size - 1, 1 do
             local _, _, _, a = data:getPixel(x, y)
-            if a ~= 0 then  return true end
+            if a ~= 0 then  return false end
         end
     end
-    return false
+    return true
 end
 
 ---@param image_path string.buffer Love image with filter aplied
 ---@param tile_width number
 ---@param tile_height number
----@return table
-function SpriteSheet.Slice(image_path, tile_width, tile_height)
+---@return SpriteSheet
+function SpriteSheet.Slice(image_path, tile_width, tile_height, skip_empty)
     local data = love.image.newImageData(image_path)
     local image = love.graphics.newImage(data)
     image:setFilter("nearest", "nearest")
@@ -35,13 +37,23 @@ function SpriteSheet.Slice(image_path, tile_width, tile_height)
             x, y,
             tile_width, tile_height,
             image_width, image_height)
-            local is_empty = quad_is_empty(data, quad)
-            if not is_empty then
+            if skip_empty then
                 table.insert(quads, quad)
+            else
+                local is_empty = quad_is_empty(data, quad)
+                if not is_empty then
+                    table.insert(quads, quad)
+                end
             end
+
         end
     end
-    return quads
+    local spritesheet = {
+        image = image,
+        sprites = quads
+    }
+    setmetatable(spritesheet, SpriteSheet)
+    return spritesheet
 end
 
 return SpriteSheet
