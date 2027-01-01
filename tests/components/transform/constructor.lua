@@ -101,9 +101,9 @@ local function standard_build(pos, rot, scale)
     local same_pos = same_vec(transform.position, p)
     local same_rot = transform.rotation == r
     local same_scale = same_vec(transform.scale, s)
-    assert(same_pos, "Different position when creating without parameters")
-    assert(same_rot, "Different rotation when creating without parameters")
-    assert(same_scale, "Different scale when creating without parameters")
+    assertion.expected_vector_values(same_pos, "The position vector parameters are different.", p.x, p.y, transform.position.x, transform.position.y)
+    assertion.expected_one_value(same_rot,"The rotation number parameters is different", r, transform.rotation)
+    assertion.expected_vector_values(same_scale, "The scale vector parameters are different.", s.x, s.y, transform.scale.x, transform.scale.y)
 end
 
 local function test_with_standard_parameters()
