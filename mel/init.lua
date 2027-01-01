@@ -16,14 +16,14 @@ local mel = {
     -- Mathematics
     Vector = Vector,
 
-    -- Objects
-    GameObject = GameObject,
-
     -- Components
     Transform = Transform,
 
     -- Graphics
-    SpriteSheet = SpriteSheet
+    SpriteSheet = SpriteSheet,
+
+    -- Objects
+    GameObject = GameObject,
 }
 
 return mel

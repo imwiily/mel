@@ -1,6 +1,6 @@
 local GameObject = {}
 
-local mel = require("mel")
+local mel_transform = require("mel").Transform
 
 GameObject.__index = GameObject
 
@@ -8,7 +8,7 @@ GameObject.__index = GameObject
 function GameObject.new(local_transform)
     local transform
     if local_transform == nil then
-        transform = mel.Transform.new()
+        transform = mel_transform.new()
     else transform = local_transform
     end
     local gameObject = {
