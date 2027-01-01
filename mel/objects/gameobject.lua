@@ -1,6 +1,6 @@
 local GameObject = {}
 
-local mel_transform = require("mel").Transform
+local mel_transform = require("mel.components.transform")
 
 GameObject.__index = GameObject
 
