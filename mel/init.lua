@@ -1,5 +1,7 @@
 local Vector = require("mel.math.vector")
 local Transform = require("mel.components.transform")
+-- Graphics
+local SpriteSheet = require("mel.graphics.spritesheet")
 
 local mel = {
     name = "Mel",
@@ -7,9 +9,14 @@ local mel = {
     author = "imwiily",
     description = "Made with Lua and LÖVE",
 
-    -- Vector
+    -- Mathematics
     Vector = Vector,
-    Transform = Transform
+
+    -- Components
+    Transform = Transform,
+
+    -- Graphics
+    SpriteSheet = SpriteSheet
 }
 
 return mel
