@@ -1,6 +1,6 @@
 ---@class GameObject
 ---@field transform Transform
----@field components {}
+---@field components table<string, any>
 local GameObject = {}
 
 local mel_transform = require("mel.components.transform")
@@ -8,6 +8,7 @@ local mel_transform = require("mel.components.transform")
 GameObject.__index = GameObject
 
 ---@param transform? Transform
+---@return GameObject
 function GameObject.new(transform)
     local t
     if transform == nil then
@@ -33,7 +34,6 @@ local function find_component_by_name(go, name)
     return false
 end
 
----comment
 ---@param name string
 ---@return any
 function GameObject:getComponent(name)
@@ -43,18 +43,13 @@ function GameObject:getComponent(name)
     else return nil end
 end
 --#endregion
-
+--
 --#region Create Component
-
 ---# Create Component
-local function create_component(component)
-    return { component = component }
-end
 
 function GameObject:addComponent(name, component)
     if find_component_by_name(self, name) then error("There is already a component with this name.", 2)
     else
-        local c = create_component(component)
         self.components[name] = component
     end
 end
