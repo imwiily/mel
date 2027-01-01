@@ -4,7 +4,7 @@ local runner = require("tests.runner")
 local assertion = require("tests.assertions")
 local mel = require("mel")
 
---#region
+--#region Scale converter tests
 
 local scale_converter_suites = {
     { name = "Two zeros", scale = mel.Vector.new(0, 0) },
@@ -34,6 +34,7 @@ local function test_when_scale_converter()
     end
 end
 
+--#endregion
 --#endregion
 
 

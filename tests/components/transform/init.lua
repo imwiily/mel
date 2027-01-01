@@ -5,7 +5,8 @@ local path = "tests.components.transform."
 local suites = {
     -- { name = "", suite = "" }
     { name = "Constructor", suite = "constructor" },
-    { name = "Scale Convereter", suite = "scale"}
+    { name = "Scale Convereter", suite = "scale"},
+    { name = "Independence", suite = "independence" }
 
 }
 

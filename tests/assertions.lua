@@ -30,4 +30,12 @@ function Assertion.expected_type(boolean, message, expected_type, returned)
     )
 end
 
+function Assertion.expected_transform_values(boolean, message, expected_tp_x, expected_tp_y, expected_rot, expected_ts_x, expected_ts_y, tp_x, tp_y, rot, ts_x, ts_y)
+    assert(boolean, message..nb..
+    " Expected position: x = "..expected_tp_x.. " y = "..expected_tp_y.." | Returned: x = "..tp_x.." y = "..tp_y..nb..
+    " Expected rotation: "..expected_rot.." | Returned: "..rot..nb..
+    " Expected scale: x = "..expected_ts_x.. " y = "..expected_ts_y.." | Returned: x = "..ts_x.." y = "..ts_y..nb
+    )
+end
+
 return Assertion
