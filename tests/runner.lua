@@ -4,6 +4,7 @@ local VERDE = "\27[32m"
 
 
 local Runner = {}
+
 local passed = 0
 local succeeds = 0
 local fails = 0
@@ -25,4 +26,5 @@ end
 function Runner.status()
     print("TOTAL: " .. passed .. " | SUCCEED: " .. succeeds .. " | FAILED: " .. fails)
 end
+
 return Runner
