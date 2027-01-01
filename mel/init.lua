@@ -1,5 +1,9 @@
+-- Mathematics
 local Vector = require("mel.math.vector")
+-- components
 local Transform = require("mel.components.transform")
+-- Objects
+local GameObject = require("mel.objects.gameobject")
 -- Graphics
 local SpriteSheet = require("mel.graphics.spritesheet")
 
@@ -16,7 +20,10 @@ local mel = {
     Transform = Transform,
 
     -- Graphics
-    SpriteSheet = SpriteSheet
+    SpriteSheet = SpriteSheet,
+
+    -- Objects
+    GameObject = GameObject,
 }
 
 return mel
