@@ -46,8 +46,8 @@ local function test_when_create_without_param_suite()
     local rot_same = transform.rotation == expected_rotation
     local scl_same = transform.scale.x == expected_scale.x and transform.scale.y == expected_scale.y
     assertion.expected_vector_values(pos_same, "Transform.position", expected_pos.x, expected_pos.y, transform.position.x, transform.position.y)
-    assertion.expected_one_value(rot_same, "Transform.scale", expected_rotation, transform.rotation)
-    assertion.expected_vector_values(scl_same, "Transform.rotation", expected_scale.x, expected_scale.y, transform.scale.x, transform.scale.y)
+    assertion.expected_one_value(rot_same, "Transform.rotation", expected_rotation, transform.rotation)
+    assertion.expected_vector_values(scl_same, "Transform.scale", expected_scale.x, expected_scale.y, transform.scale.x, transform.scale.y)
 end
 
 local function test_when_create_without_param()
