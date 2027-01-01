@@ -3,8 +3,8 @@ local Assertion = {}
 local nb = "\n"
 function Assertion.expected_vector_values(boolean, error_message, expected_x, expected_y, x, y)
     assert(boolean, error_message ..nb..
-    " Expected value: x = "..expected_x.. "y = "..expected_y..nb..
-    " Returned value: x = "..tostring(x).. "y = "..tostring(y))
+    " Expected value: x = "..expected_x.. " y = "..expected_y..nb..
+    " Returned value: x = "..tostring(x).. " y = "..tostring(y))
 end
 
 function Assertion.expected_one_value(boolean, error_message, expected_x, x)

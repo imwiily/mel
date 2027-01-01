@@ -20,7 +20,7 @@ local invalid_argument_suites = {
 local function reject_invalid_args(a1, a2, a3)
     local expected_error = "Invalid Transform construction argument"
     local ok, message = pcall(create_transform, a1, a2, a3)
-    assertion.wrong_arg(ok, "Error in Transform.new, accepting incorrect types", "vector", "number", "vector",  a1, a2, a3)
+    assertion.wrong_arg(ok, "Transform.new accepting incorrect types", "vector", "number", "vector",  a1, a2, a3)
     assertion.expected_error(message, expected_error)
 end
 
@@ -45,9 +45,9 @@ local function test_when_create_without_param_suite()
     local pos_same = transform.position.x == expected_pos.x and transform.position.y == expected_pos.y
     local rot_same = transform.rotation == expected_rotation
     local scl_same = transform.scale.x == expected_scale.x and transform.scale.y == expected_scale.y
-    assert(pos_same, "Different position when creating without parameters")
-    assert(rot_same, "Different rotation when creating without parameters")
-    assert(scl_same, "Different scale when creating without parameters")
+    assertion.expected_vector_values(pos_same, "Transform.position", expected_pos.x, expected_pos.y, transform.position.x, transform.position.y)
+    assertion.expected_one_value(rot_same, "Transform.scale", expected_rotation, transform.rotation)
+    assertion.expected_vector_values(scl_same, "Transform.scale", expected_scale.x, expected_scale.y, transform.scale.x, transform.scale.y)
 end
 
 local function test_when_create_without_param()
@@ -80,10 +80,10 @@ local function returned_type()
     local pos_is_vector = getmetatable(t.position) == mel.Vector
     local scale_is_vector = getmetatable(t.scale) == mel.Vector
     local rot_is_number = type(t.rotation) == "number"
-    assertion.expected_type(is_transform, "The metatable of Transform are incorrect! ", "Transform", getmetatable(t))
-    assertion.expected_type(pos_is_vector, "The position vector metatable of Transform is incorrect! ", "Vector", getmetatable(t.position))
-    assertion.expected_type(scale_is_vector, "The scale vector metatable of Transform is incorrect!", "Vector", getmetatable(t.scale))
-    assertion.expected_type(rot_is_number, "The type of rotation Transform is incorrect!", "number", type(t.rotation))
+    assertion.expected_type(is_transform, "Transform metatable.", "Transform", getmetatable(t))
+    assertion.expected_type(pos_is_vector, "Transform vector position metatable.", "Vector", getmetatable(t.position))
+    assertion.expected_type(scale_is_vector, "Transform vector scale metatable.", "Vector", getmetatable(t.scale))
+    assertion.expected_type(rot_is_number, "Transform rotation type.", "number", type(t.rotation))
 
 end
 
@@ -101,9 +101,9 @@ local function standard_build(pos, rot, scale)
     local same_pos = same_vec(transform.position, p)
     local same_rot = transform.rotation == r
     local same_scale = same_vec(transform.scale, s)
-    assertion.expected_vector_values(same_pos, "The position vector parameters are different.", p.x, p.y, transform.position.x, transform.position.y)
-    assertion.expected_one_value(same_rot,"The rotation number parameters is different", r, transform.rotation)
-    assertion.expected_vector_values(same_scale, "The scale vector parameters are different.", s.x, s.y, transform.scale.x, transform.scale.y)
+    assertion.expected_vector_values(same_pos, "Transform.position", p.x, p.y, transform.position.x, transform.position.y)
+    assertion.expected_one_value(same_rot,"Transform.rotation", r, transform.rotation)
+    assertion.expected_vector_values(same_scale, "Transform.scale", s.x, s.y, transform.scale.x, transform.scale.y)
 end
 
 local function test_with_standard_parameters()
