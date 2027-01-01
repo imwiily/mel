@@ -15,7 +15,6 @@ local function compare_transform_values(p, r, s, ep_x, ep_y, er, es_x, es_y)
 end
 
 local function two_standard_creations()
-
     local a = mel.Transform.new()
     local b = mel.Transform.new()
     b.position.x, b.position.y = 50, 24
