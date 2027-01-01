@@ -18,10 +18,10 @@ local function quad_is_empty(data, quad)
     return true
 end
 
----@param image_path string Love image with filter aplied
+---@param image_path string
 ---@param tile_width number
 ---@param tile_height number
----@param skip_empty? boolean
+---@param skip_empty? boolean true when you want to keep all tiles empty
 ---@return SpriteSheet
 function SpriteSheet.Slice(image_path, tile_width, tile_height, skip_empty)
     local data = love.image.newImageData(image_path)
