@@ -27,15 +27,4 @@ function Runner.status()
     print("TOTAL: " .. passed .. " | SUCCEED: " .. succeeds .. " | FAILED: " .. fails)
 end
 
-function Runner.expected_vector_values(boolean, error_message, expected_x, expected_y, x, y)
-    assert(boolean, error_message .. "\n" ..
-    " Expected value: x = "..expected_x.. "y = "..expected_y.. "\n"..
-    " Returned value: x = "..tostring(x).. "y = "..tostring(y))
-end
-
-function Runner.expected_one_value(boolean, error_message, expected_x, x)
-    assert(boolean, error_message .. "\n" ..
-    " Expected value: "..expected_x.. "\n"..
-    " Returned value: "..tostring(x))
-end
 return Runner
