@@ -6,7 +6,8 @@ local Transform = require("mel.components.transform")
 local GameObject = require("mel.objects.gameobject")
 -- Graphics
 local SpriteSheet = require("mel.graphics.spritesheet")
-
+-- Renderer
+local TilemapRenderer = require("mel.renderer.tilemap_renderer")
 local mel = {
     name = "Mel",
     version = "0.1.0-dev",
@@ -24,6 +25,9 @@ local mel = {
 
     -- Objects
     GameObject = GameObject,
+
+    -- Renderer
+    TilemapRenderer = TilemapRenderer
 }
 
 return mel
